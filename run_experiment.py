@@ -100,11 +100,18 @@ except ImportError:
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 CEREBRAS_MODEL = os.environ.get("CEREBRAS_MODEL", "gpt-oss-120b")
+# OpenRouter routes one OpenAI-compatible endpoint to many models. Set OPENROUTER_MODEL to the exact
+# id shown by --list-models (for example the Gemini id, to finish the Gemini runs when the free
+# quota of the Google API is used up). Rows are labelled provider="openrouter" so they stay separate.
+OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "google/gemini-3.6-flash")
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 CEREBRAS_BASE_URL = "https://api.cerebras.ai/v1"
 
-DEFAULT_MODELS = {"gemini": GEMINI_MODEL, "groq": GROQ_MODEL, "cerebras": CEREBRAS_MODEL}
-KEY_ENV = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "cerebras": "CEREBRAS_API_KEY"}
+DEFAULT_MODELS = {"gemini": GEMINI_MODEL, "groq": GROQ_MODEL, "cerebras": CEREBRAS_MODEL,
+                  "openrouter": OPENROUTER_MODEL}
+KEY_ENV = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "cerebras": "CEREBRAS_API_KEY",
+           "openrouter": "OPENROUTER_API_KEY"}
 
 # Student simulator / judge: set to the model you can actually access.
 # (The chapter names Llama-3.1-70B-Instruct; if that endpoint is no longer
@@ -821,7 +828,7 @@ class MockBackend:
                 text = "<reasoning>step 1 ... step 2 ...</reasoning><hint>Check the final index.</hint>"
             else:
                 text = "The answer is 120. Use ```python\nrange(len(arr))\n``` to fix it."
-        scale = {"gemini": 2.0, "groq": 0.6, "cerebras": 0.4}.get(self.provider, 1.0)
+        scale = {"gemini": 2.0, "groq": 0.6, "cerebras": 0.4, "openrouter": 2.0}.get(self.provider, 1.0)
         toks = {"socratic": 700, "reasoning": 1350}.get(
             "reasoning" if "<reasoning>" in system else "socratic" if "Socratic" in system else "", 500)
         lat = round(scale * (0.3 + (toks / 1000) * 0.6) * (0.9 + (h % 20) / 100), 4)
@@ -839,6 +846,8 @@ def make_backend(provider, model, mock=False):
         return OpenAICompatBackend("groq", model, GROQ_BASE_URL)
     if provider == "cerebras":
         return OpenAICompatBackend("cerebras", model, CEREBRAS_BASE_URL)
+    if provider == "openrouter":
+        return OpenAICompatBackend("openrouter", model, OPENROUTER_BASE_URL)
     raise ValueError(f"unknown provider {provider}")
 
 
@@ -1081,7 +1090,8 @@ def preflight(backends):
 
 def list_models():
     for prov, base, env in (("groq", GROQ_BASE_URL, "GROQ_API_KEY"),
-                            ("cerebras", CEREBRAS_BASE_URL, "CEREBRAS_API_KEY")):
+                            ("cerebras", CEREBRAS_BASE_URL, "CEREBRAS_API_KEY"),
+                            ("openrouter", OPENROUTER_BASE_URL, "OPENROUTER_API_KEY")):
         key = os.environ.get(env)
         if not key or not OPENAI_OK:
             print(f"[{prov}] skipped (no key or openai package)")
