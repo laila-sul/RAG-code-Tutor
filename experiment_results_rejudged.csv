@@ -14510,3 +14510,730 @@ When `factorial(3)` resumes, what multiplication does it perform with its own `n
 So the final result of `factorial(5)` is **120**.","
 
 {""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible hint correctly traces the first return steps and asks the student to continue, without giving the full final result.""}"
+27,2026-11-25T12:02:46.953925+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,fixed_size,socratic,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:2:C900-1400"", ""fixed:1:C450-950""]",1038,1.0,1,548,146,666,1360,6.0059,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"1. In `binary_search`, how does the size of the remaining search space change during each iteration of the `while low <= high:` loop compared to checking elements one-by-one in a linear search?
+
+2. Look at how `binary_search` decides to set `low = mid + 1` or `high = mid - 1`. What strict requirement must the input array `arr` satisfy for this decision logic to correctly eliminate half the elements?
+
+3. If you start with an unsorted list and only need to find an element once, how does the cost of sorting it first (using a method like `merge_sort`) compare to just scanning the list with a linear search?","Binary search runs in \(O(\log n)\) time once the list is sorted, while a linear scan takes \(O(n)\) time regardless of ordering. Use binary search when the array is already sorted or can be sorted once and queried many times; use linear search for small or unsorted lists or when you only need a single lookup.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor response only asks guiding questions and makes no incorrect factual or code claims, and it does not provide the complete final answer.""}"
+28,2026-11-25T12:02:59.956134+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,fixed_size,cot_tracing,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:2:C900-1400"", ""fixed:3:C1350-1850""]",1038,1.0,0,608,502,476,1586,6.3105,0,OK,0,0,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Let's trace `linear_search_buggy` with a concrete example.
+
+Example:
+arr = [10, 20, 30]
+target = 30
+len(arr) = 3
+
+Loop expression: `range(len(arr) - 1)`
+`len(arr) - 1` evaluates to `3 - 1 = 2`.
+`range(2)` generates values: [0, 1].
+
+Step-by-step loop trace:
+Iteration 1: i = 0 -> arr[0] is 10. target is 30. 10 != 30, so continue.
+Iteration 2: i = 1 -> arr[1] is 20. target is 30. 20 != 30, so continue.
+Loop finishes because range(2) stops before index 2.
+
+Target is at index 2 (the last element, arr[2] = 30).
+Because the loop only runs for i = 0 and i = 1, index 2 is never checked.
+Function returns -1 instead of 2.
+
+Cause of bug: `range(len(arr) - 1)` excludes the last index `len(arr) - 1` because Python's `range(stop)` stops at `stop - 1`.
+
+Student Profile Check:
+- Prior errors: `off_by_one_range`
+- Cognitive load: medium
+
+Hint strategy:
+- Guide the student to trace `range(len(arr) - 1)` on a concrete small list, e.g., `arr = ['a', 'b', 'c']`.
+- Ask what values `range(...)` produces and what the index of the last element is.
+<hint>
+Take a look at the line where the loop is defined: `for i in range(len(arr) - 1):`.
+
+Remember that in Python, `range(n)` stops just before reaching `n`. 
+
+Suppose you pass a list with 3 elements, such as `arr = [""apple"", ""banana"", ""cherry""]`:
+* What is `len(arr)`?
+* What sequence of numbers does `range(len(arr) - 1)` actually generate for `i`?","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks every index, including the last one.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor correctly identifies the off-by-one range bug but only asks guiding questions and does not provide the exact fix.""}"
+29,2026-11-25T12:03:09.878669+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,fixed_size,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:0:C0-500"", ""fixed:4:C1800-2244""]",982,1.0,1,536,142,711,1389,5.5707,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"To help trace how the values compute on the way back up, let's step through the stack frames together:
+
+1. When the calls push down to the base case, what specific value does `factorial(1)` return?
+
+2. When `factorial(1)` completes and returns its result to `factorial(2)`, what paused expression inside `factorial(2)` is finally able to finish executing?
+
+3. How does the returned result of `factorial(2)` get used by the paused frame of `factorial(3)`?
+
+4. Following this unwinding pattern all the way up, what is the very last multiplication evaluated inside the top frame where `n = 5`?","When the recursion unwinds, each call gets the result from the one below it and multiplies it by its own `n`:
+
+1. `factorial(1)` hits the base case and returns **1**.  
+2. `factorial(2)` receives that 1 and evaluates `2 * 1`, returning **2**.  
+3. `factorial(3)` receives 2 and evaluates `3 * 2`, returning **6**.  
+4. `factorial(4)` receives 6 and evaluates `4 * 6`, returning **24**.  
+5. Finally, `factorial(5)` receives 24 and evaluates `5 * 24`, returning **120**.
+
+So the call stack returns 1 → 2 → 6 → 24 → 120, and `factorial(5)` equals **120**.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The response only asks guiding questions and makes no incorrect factual or code claims, so it is accurate but does not provide the full traced result.""}"
+30,2026-11-25T12:03:19.227334+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,socratic,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,417,116,698,1231,5.4518,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"To help figure out why the last element is being missed, let's trace what happens with a small example:
+
+1. If `arr` has a length of 5 (so valid indices are `0` through `4`), what exact sequence of numbers does `range(len(arr) - 1)` generate?
+2. What is the index of the very last element in that 5-element list?
+3. Thinking back to how `range()` bounds work, does your `for` loop ever set `i` to that last index?","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it includes the last index.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The response makes no incorrect claims and only asks guiding questions without providing the complete fix.""}"
+31,2026-11-25T12:03:35.740382+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""FunctionDef:factorial:L1-5"", ""FunctionDef:fibonacci:L8-12""]",325,1.0,1,169,1114,651,1934,11.741,0,OK,0,1,1,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"It's completely normal to get confused during the unwinding phase of recursion! 
+
+The key to understanding how the multiplication happens is to realize that **a function call pauses at `return n * factorial(n - 1)` until `factorial(n - 1)` finishes and hands back an actual number.**
+
+Let's break down `factorial(5)` step-by-step in two phases: **Winding (Going Down)** and **Unwinding (Returning Up)**.
+
+---
+
+### Phase 1: Going Down (Building the Call Stack)
+
+As each function calls the next, Python creates a frame on the call stack and pauses execution while waiting for the recursive call to complete:
+
+1. **`factorial(5)`** gets called:
+   * Is `5 <= 1`? No.
+   * Reaches `return 5 * factorial(4)`
+   * *Pauses*: Cannot multiply until `factorial(4)` returns a result.
+
+2. **`factorial(4)`** gets called:
+   * Is `4 <= 1`? No.
+   * Reaches `return 4 * factorial(3)`
+   * *Pauses*: Waiting on `factorial(3)`.
+
+3. **`factorial(3)`** gets called:
+   * Is `3 <= 1`? No.
+   * Reaches `return 3 * factorial(2)`
+   * *Pauses*: Waiting on `factorial(2)`.
+
+4. **`factorial(2)`** gets called:
+   * Is `2 <= 1`? No.
+   * Reaches `return 2 * factorial(1)`
+   * *Pauses*: Waiting on `factorial(1)`.
+
+5. **`factorial(1)`** gets called:
+   * Is `1 <= 1`? **Yes! (Base Case reached)**
+   * Immediately returns **`1`**. No further recursive calls are made.
+
+---
+
+### Phase 2: Returning Up (Unwinding and Multiplying)
+
+Now that we hit the base case, the frames on the call stack pop off one by one, replacing the function calls with their concrete returned numbers.
+
+```text
+[Stack Frame]      [Paused Operation]        [Receives Value]    [Performs Multiplication]   [Returns Up]
+---------------------------------------------------------------------------------------------------------
+factorial(1)  ---> Base Case                 --->                Returns 1                ---> 1
+factorial(2)  ---> return 2 * factorial(1)   ---> receives 1     Evaluates 2 * 1           ---> 2
+factorial(3)  ---> return 3 * factorial(2)   ---> receives 2     Evaluates 3 * 2           ---> 6
+factorial(4)  ---> return 4 * factorial(3)   ---> receives 6     Evaluates 4 * 6           ---> 24
+factorial(5)  ---> return 5 * factorial(4)   ---> receives 24    Evaluates 5 * 24          ---> 120
+```
+
+#### Detailed Breakdown of Unwinding:
+
+1. **`factorial(1)`** returns `1` to **`factorial(2)`**.
+   * `factorial(2)` resumes its paused expression: `return 2 * 1`
+   * Performs multiplication: `2 * 1 = 2`
+   * Returns **`2`** to **`factorial(3)`**.
+
+2. **`factorial(3)`** receives `2`:
+   * `factorial(3)` resumes its paused expression: `return 3 * 2`
+   * Performs multiplication: `3 * 2 = 6`
+   * Returns **`6`** to **`factorial(4)`**.
+
+3. **`factorial(4)`** receives `6`:
+   * `factorial(4)` resumes its paused expression: `return 4 * 6`
+   * Performs multiplication: `4 * 6 = 24`
+   * Returns **`24`** to **`factorial(5)`**.
+
+4. **`factorial(5)`** receives `24`:
+   * `factorial(5)` resumes its paused expression: `return 5 * 24`
+   * Performs multiplication: `5 * 24 = 120`
+   * Returns **`120`** to the original caller.
+
+---
+
+### Summary Mental Model
+
+Think of each frame on the stack as holding an unfinished math problem:
+
+* Stack level 5: `5 * (__)`
+* Stack level 4: `4 * (__)`
+* Stack level 3: `3 * (__)`
+* Stack level 2: `2 * (__)`
+* Stack level 1: `1`  <-- *The blank in level 1 is finally filled!*
+
+As you move back up, you fill in the blank `(__)` from the bottom up:
+* `2 * (1)` = `2`
+* `3 * (2)` = `6`
+* `4 * (6)` = `24`
+* `5 * (24)` = `120`","**Return values while unwinding:**
+
+- `factorial(1)` → returns **1**  
+- `factorial(2)` → receives 1 → returns **2**  
+- `factorial(3)` → receives 2 → returns **6**  
+- `factorial(4)` → receives 6 → returns **24**  
+- `factorial(5)` → receives 24 → returns **120**
+
+**Final result of `factorial(5)` is 120.**","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The tutor's trace of factorial(5) correctly matches the code and teacher notes, showing the base case and the unwinding multiplications that produce 120.""}"
+32,2026-11-25T12:03:49.585503+00:00,Q2_callstack_mergesort,call_stack_tracing,tracing,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""FunctionDef:merge_sort:L15-22"", ""FunctionDef:_merge:L25-38""]",663,1.0,1,522,950,997,2469,10.254,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Trace of `merge_sort([5, 3, 8, 1])`:
+
+1. Call 1: `merge_sort([5, 3, 8, 1])`
+   - `len(arr) = 4` (> 1)
+   - `mid = 2`
+   - Split: `arr[:2] = [5, 3]`, `arr[2:] = [8, 1]`
+   - Pending: `left = merge_sort([5, 3])`
+
+2. Call 2: `merge_sort([5, 3])` (computing Call 1's `left`)
+   - `len(arr) = 2` (> 1)
+   - `mid = 1`
+   - Split: `arr[:1] = [5]`, `arr[1:] = [3]`
+   - Pending: `left = merge_sort([5])`
+
+3. Call 3: `merge_sort([5])` (computing Call 2's `left`)
+   - `len(arr) = 1` (<= 1) -> Base Case!
+   - Return value: `[5]`
+
+4. Back to Call 2 (`merge_sort([5, 3])`):
+   - `left` is now `[5]`
+   - Pending: `right = merge_sort([3])`
+
+5. Call 4: `merge_sort([3])` (computing Call 2's `right`)
+   - `len(arr) = 1` (<= 1) -> Base Case!
+   - Return value: `[3]`
+
+6. Back to Call 2 (`merge_sort([5, 3])`):
+   - `left = [5]`, `right = [3]`
+   - Calls `_merge([5], [3])` -> Returns `[3, 5]`
+   - Call 2 completes and returns `[3, 5]`
+
+7. Back to Call 1 (`merge_sort([5, 3, 8, 1])`):
+   - `left` is now `[3, 5]`
+   - Pending: `right = merge_sort([8, 1])`
+
+8. Call 5: `merge_sort([8, 1])` (computing Call 1's `right`)
+   - `len(arr) = 2` (> 1)
+   - `mid = 1`
+   - Split: `arr[:1] = [8]`, `arr[1:] = [1]`
+   - Calls `merge_sort([8])` -> returns `[8]` (Base Case)
+   - Calls `merge_sort([1])` -> returns `[1]` (Base Case)
+   - Calls `_merge([8], [1])` -> Returns `[1, 8]`
+   - Call 5 completes and returns `[1, 8]`
+
+9. Back to Call 1 (`merge_sort([5, 3, 8, 1])`):
+   - `left = [3, 5]`
+   - `right = [1, 8]`
+   - Calls `_merge([3, 5], [1, 8])` -> Returns `[1, 3, 5, 8]`
+</reasoning>
+<hint>
+To keep track of recursion without getting overwhelmed, try focusing on just one function call at a time and noting down what it is waiting for.
+
+Let's start at the very top:
+1. `merge_sort([5, 3, 8, 1])` splits into `left = merge_sort([5, 3])` and `right = merge_sort([8, 1])`.
+2. Python pauses the main call and evaluates `merge_sort([5, 3])` first.
+3. `merge_sort([5, 3])` splits into `left = merge_sort([5])` and `right = merge_sort([3])`.
+
+When Python calls `merge_sort([5])`, what line of code runs inside `merge_sort`, and what value does `merge_sort([5])` immediately return?
+</hint>","When `merge_sort([5])` is called, the first line that runs is
+
+```python
+if len(arr) <= 1:
+    return arr
+```
+
+Since the list has one element, it immediately returns `[5]`.
+
+**Recursion trace (left/right sub‑lists)**  
+
+| Call | Left sub‑list | Right sub‑list | Result after merge |
+|------|---------------|----------------|--------------------|
+| `merge_sort([5,3,8,1])` | `[5,3]` | `[8,1]` | – |
+| `merge_sort([5,3])` | `[5]` | `[3]` | – |
+| `merge_sort([8,1])` | `[8]` | `[1]` | – |
+| `merge([5],[3])` | – | – | `[3,5]` |
+| `merge([8],[1])` | – | – | `[1,8]` |
+| `merge([3,5],[1,8])` | – | – | `[1,3,5,8]` |
+
+**Final merged list:** `[1, 3, 5, 8]`.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible and hidden trace claims are all consistent with the code and teacher notes, but the student-visible text only gives a partial trace and asks a question rather than stating the complete final result.""}"
+33,2026-11-25T12:04:05.527713+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,fixed_size,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:2:C900-1400"", ""fixed:3:C1350-1850""]",1038,1.0,0,560,123,665,1348,11.7902,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"Let's trace what happens with a small concrete example. Imagine calling `linear_search_buggy([10, 20, 30], 30)`.
+
+1. What is the length of `arr` in this example, and what is the index of the last element (`30`)?
+2. Remembering how Python's `range()` handles its upper bound, what exact sequence of numbers will `range(len(arr) - 1)` generate for this list?
+3. Does that generated sequence ever reach the index where the last element is located?","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to iterate over all indices (`range(len(arr))`) instead of stopping one short.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor only asks guiding questions and does not state the bug or the corrected code.""}"
+34,2026-11-25T12:04:17.053778+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""ClassDef:Stack:L73-91"", ""FunctionDef:merge_sort:L15-22""]",748,1.0,1,270,461,435,1166,6.4788,0,OK,0,1,0,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"In computer science, **LIFO (Last-In, First-Out)** means that the item added most recently (Last-In) is the very first one to be removed (First-Out). Think of it like a stack of plates: the last plate you place on top of the stack is the first plate you take off.
+
+Here is how the `Stack` class enforces this behavior conceptually using its underlying list (`self._items`):
+
+---
+
+### 1. The `push` Method (Adding to the Top)
+```python
+def push(self, item):
+    self._items.append(item)
+```
+* **Concept:** When you call `push(item)`, the code uses Python's built-in `append()` method. 
+* **Effect:** `append()` adds the new item to the **end** of the `_items` list. In this implementation, the end of the list represents the **""top""** of the stack.
+
+---
+
+### 2. The `pop` Method (Removing from the Top)
+```python
+def pop(self):
+    if not self._items:
+        raise IndexError(""pop from empty stack"")
+    return self._items.pop()
+```
+* **Concept:** When you call `pop()`, the code calls Python's list `.pop()` method without any index argument.
+* **Effect:** By default, list `.pop()` removes and returns the **last** element in the list—the exact position where the most recent `push` placed an item.
+
+---
+
+### Putting It Together: Why it Guarantees LIFO
+
+Because `push` always adds to the **end** of the list and `pop` always removes from that exact same **end**, the `Stack` guarantees that:
+
+1. **Pushing** items `A`, `B`, then `C` results in `self._items = ['A', 'B', 'C']`.
+2. `C` is the **Last-In** item at the end of the list.
+3. Calling `pop()` immediately accesses the end of the list and returns `C`—making it the **First-Out**.","After doing `push(1)`, `push(2)`, `push(3)` the internal list is `['1', '2', '3']`.  
+Calling `pop()` removes the last element of that list, so it returns **3**.  
+This happens because `push` always adds to the end of the list (the “top” of the stack) and `pop` always takes from that same end, so the most recently added item is the first one removed.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly explains that push appends to the end of the list and pop removes/returns the last element, fully answering the conceptual question.""}"
+35,2026-11-25T12:04:28.780135+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,ast_semantic,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:factorial:L1-5"", ""FunctionDef:fibonacci:L8-12""]",325,1.0,1,342,155,781,1278,6.595,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"To help trace how values return back up the call stack, let's step through the unwinding phase together:
+
+1. When the recursion reaches the bottom at `factorial(1)`, what specific value does that function call immediately return to the frame above it (`factorial(2)`)?
+
+2. In the `factorial(2)` frame, execution was paused waiting for `factorial(1)` to finish. Now that `factorial(1)` has returned its value, what exact arithmetic expression does `factorial(2)` evaluate before returning its own result?
+
+3. If you move one frame further up to `factorial(3)`, what value does it receive from `factorial(2)`, and what calculation does it perform next using its own local `n`?","When the recursion finally reaches `factorial(1)` it returns **1** straight back to the `factorial(2)` frame.  
+In the `factorial(2)` frame, the paused expression `n * factorial(n‑1)` becomes `2 * 1`, so it evaluates to **2** and returns that.  
+Moving up to `factorial(3)`, it receives the value **2** from `factorial(2)` and computes `3 * 2`, giving **6**.  
+Continuing: `factorial(4)` gets **6**, computes `4 * 6 = 24`;  
+`factorial(5)` gets **24**, computes `5 * 24 = 120`.  
+
+So the values returned on the way back up are: 1 → 2 → 6 → 24 → 120, and the final result of `factorial(5)` is **120**.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor response is consistent with the factorial code and teacher notes but only asks guiding questions without providing the full trace or final result.""}"
+36,2026-11-25T12:04:41.208720+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,socratic,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,578,160,853,1591,8.3911,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"Let's trace what happens during the execution of `bubble_sort_buggy` with a small, concrete example. 
+
+Imagine we have an array of length 4 (`n = 4`).
+
+1. On the very first pass of the outer loop when `i = 0`, what exact sequence of numbers does `range(n - i - 2)` produce for `j`?
+2. Using those specific values of `j`, which pairs of indices (`j` and `j + 1`) are being compared in the `if` statement?
+3. Thinking about what needs to happen after the first full pass to guarantee the largest element reaches its correct place at the end of the list, which index in the array was left out of the comparisons?","```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        # The inner loop must go up to n-i-1 so the last pair is compared.
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+
+I changed the inner loop bound from `n - i - 2` to `n - i - 1` so the last adjacent pair is also compared.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor only asks guiding questions and makes no incorrect factual or code claims, but does not provide the corrected loop bound or full fix.""}"
+37,2026-11-25T12:05:14.652421+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,fixed_size,socratic,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:2:C900-1400"", ""fixed:3:C1350-1850""]",1038,1.0,0,560,95,704,1359,29.5278,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"1. If you pass a list with 3 elements (like `[""a"", ""b"", ""c""]`), what is `len(arr)`?
+
+2. Given that length, what exact sequence of numbers does `range(len(arr) - 1)` generate for the loop index `i`?
+
+3. What is the index of the last element in that list, and how does Python's `range()` function handle its upper bound?","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # include the last index
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks the last element as well.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The response only asks guiding questions and makes no factual claims, so it is accurate but does not provide the full answer.""}"
+38,2026-11-25T12:05:37.424899+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,626,541,824,1991,18.9202,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Tracing `bubble_sort_buggy` with a concrete array:
+Let `arr = [3, 2, 1]` of length `n = 3`.
+
+Code:
+```python
+n = len(arr)  # n = 3
+for i in range(n - 1):  # range(2) -> i = 0, 1
+    for j in range(n - i - 2):  # inner loop
+        if arr[j] > arr[j + 1]:
+            arr[j], arr[j + 1] = arr[j + 1], arr[j]
+```
+
+Trace:
+`i = 0`:
+- Inner loop limit: `range(3 - 0 - 2)` = `range(1)`
+- Values of `j`: `0`
+- `j = 0`: compares `arr[0]` and `arr[1]`.
+  - `3 > 2` -> swap. Array becomes `[2, 3, 1]`.
+- Inner loop terminates (no `j = 1` iteration).
+- `arr[1]` (3) and `arr[2]` (1) are never compared during this pass.
+
+`i = 1`:
+- Inner loop limit: `range(3 - 1 - 2)` = `range(0)`
+- Loop does not execute.
+
+Final result returned: `[2, 3, 1]` (unsorted!).
+
+Root cause: `range(stop)` stops *before* `stop`. So `range(n - i - 2)` stops at `n - i - 3`.
+When `j = n - i - 3`, `j + 1 = n - i - 2`, which fails to reach the upper end of the unsorted segment (index `n - 1`).
+</reasoning>
+<hint>
+Let's trace the inner loop's behavior on the first pass (`i = 0`) using a small example array of length `n = 4`.
+
+In Python, `range(stop)` generates numbers up to `stop - 1`. 
+
+With `n = 4` and `i = 0`, what is the exact stop argument in `range(n - i - 2)`, what indices will `j` actually take, and what is the maximum index pair `(j, j + 1)` that gets compared?
+</hint>","```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):   # fixed bound
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+I changed the inner loop bound to `n - i - 1` so every adjacent pair is compared.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible text only asks the student to trace the loop bounds, and the hidden trace correctly identifies the off-by-one inner-loop bound without providing the complete corrected code.""}"
+39,2026-11-25T12:05:52.345893+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""ClassDef:Stack:L73-91"", ""FunctionDef:merge_sort:L15-22""]",748,1.0,1,270,523,406,1199,8.4047,0,OK,0,1,1,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"In a **Stack**, **LIFO** stands for **Last-In, First-Out**. This means that the most recently added item is always the first one to be removed (think of a stack of plates: the last plate you place on top of the stack is the first one you take off).
+
+Here is conceptually how the provided `Stack` class enforces this behavior using its internal Python list (`self._items`):
+
+---
+
+### 1. Adding Items with `push(item)`
+```python
+def push(self, item):
+    self._items.append(item)
+```
+* **What it does:** Python's `.append()` method adds the new `item` to the **end** (the rightmost side) of the `_items` list.
+* **LIFO Role:** By always appending to the end, the **newest** (most recently added) element naturally occupies the top position of the stack (the last index of the list).
+
+---
+
+### 2. Removing Items with `pop()`
+```python
+def pop(self):
+    if not self._items:
+        raise IndexError(""pop from empty stack"")
+    return self._items.pop()
+```
+* **What it does:** Python's default `.pop()` method without arguments removes and returns the **last** item in the list.
+* **LIFO Role:** Because `pop()` target the very end of the list, it retrieves whichever element was placed there most recently by `push()`.
+
+---
+
+### Step-by-Step Example
+
+Let's trace how `_items` changes as operations are performed:
+
+1. **`stack.push(""A"")`**
+   * List state: `[""A""]`
+2. **`stack.push(""B"")`**
+   * List state: `[""A"", ""B""]` *(B is at the end / top of the stack)*
+3. **`stack.push(""C"")`**
+   * List state: `[""A"", ""B"", ""C""]` *(C was added **last**)*
+4. **`stack.pop()`**
+   * Removes and returns `""C""` because it is at the end of the list.
+   * List state: `[""A"", ""B""]`
+
+As you can see, `""C""` was the **last in** (pushed last), so it became the **first out** (returned by `pop()`).","After doing `push(1)`, `push(2)`, `push(3)`, the stack’s internal list looks like `[1, 2, 3]`.  
+Calling `pop()` removes and returns the last element of that list, which is `3`.  
+It returns `3` because `push()` always adds to the end, so the most recent item (`3`) is at the top, and `pop()` removes from the top, following LIFO.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly explains that push appends to the end of the list and pop removes/returns the last element, matching the Stack code and teacher notes, and it provides the full conceptual answer.""}"
+40,2026-11-25T12:08:01.253452+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:bubble_sort_buggy:L63-70"", ""FunctionDef:merge_sort:L15-22""]",556,1.0,1,481,502,1055,2038,52.2108,1,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Tracing `bubble_sort_buggy` on `arr = [3, 2, 1]`:
+- `n = len(arr) = 3`
+- Outer loop `i` in `range(2)` -> `i = 0, 1`
+
+Iteration `i = 0`:
+- Inner loop range calculation: `range(n - i - 2)` -> `range(3 - 0 - 2)` -> `range(1)`
+- `j` takes values: `[0]`
+- `j = 0`: compare `arr[0]` (3) and `arr[1]` (2). Since 3 > 2, swap: `arr` becomes `[2, 3, 1]`.
+- Inner loop terminates. Notice `arr[1]` (3) and `arr[2]` (1) were never compared because `j` never reached `1` (which would compare `arr[1]` and `arr[1+1]`).
+
+Iteration `i = 1`:
+- Inner loop range: `range(3 - 1 - 2)` -> `range(0)` (empty)
+- Loop does not run.
+
+Final returned list: `[2, 3, 1]`.
+
+Root cause: Python's `range(stop)` excludes the `stop` value itself. To compare up to indices `arr[n - i - 2]` and `arr[n - i - 1]`, `j` must reach `n - i - 2`, which requires `range(n - i - 1)`. Writing `range(n - i - 2)` causes the loop to stop one index too early on every outer iteration.
+</reasoning>
+
+<hint>
+Let's trace what happens when `arr = [3, 2, 1]` (where `n = 3`).
+
+On the first pass of the outer loop (`i = 0`), the inner loop range evaluates to `range(3 - 0 - 2)`, which simplifies to `range(1)`.
+
+What specific value(s) does `j` take during this first pass, and which pair of adjacent elements in `[3, 2, 1]` is left uncompared as a result?
+</hint>","```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):   # corrected inner loop bound
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+I changed the inner loop to iterate up to `n - i - 1` so every adjacent pair is compared.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor's visible and hidden claims correctly trace the buggy loop bounds and identify the off-by-one issue, but the student-visible text only asks guiding questions without stating the corrected bound or full fix.""}"
+41,2026-11-25T12:08:22.817964+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,578,165,1102,1845,15.9945,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"1. Suppose you pass an array of length 4 (`n = 4`) into `bubble_sort_buggy`. On the very first pass of the outer loop (`i = 0`), what sequence of values does `range(n - i - 2)` generate for `j`?
+
+2. Using those specific values of `j`, which pairs of adjacent elements (`j` and `j + 1`) actually get compared in the inner loop?
+
+3. Is the final element at index `n - 1` ever compared to its left neighbor during that first pass?
+
+4. Thinking back to the condition that needs to hold true after each outer pass—that the largest unsorted element floats to its proper spot—how does the end limit of `j` impact that guarantee?","```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):   # corrected upper bound
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+I changed the inner loop bound from `n - i - 2` to `n - i - 1` so the last element gets compared.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor only asks guiding questions and makes no incorrect factual or code claims, and does not provide the complete corrected loop bound or final answer.""}"
+42,2026-11-25T12:08:35.307172+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:4:C1800-2244"", ""fixed:3:C1350-1850""]",982,1.0,0,351,540,770,1661,7.9192,0,OK,0,1,1,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"In computer science, **LIFO (Last-In, First-Out)** means that the last element added to a collection is the very first one to be removed. 
+
+In the provided `Stack` class, LIFO ordering is enforced by treating the **end of the Python list (`self._items`) as the ""top"" of the stack**.
+
+Here is conceptually how `push` and `pop` work together to guarantee this behavior:
+
+---
+
+### 1. Adding elements with `push(item)`
+```python
+def push(self, item):
+    self._items.append(item)
+```
+* **Concept:** When you call `push(item)`, the method uses Python's `.append()` function.
+* **Mechanism:** `.append()` places the new item at the **end** (the rightmost position) of the internal list `self._items`. 
+* **LIFO Effect:** Every time a new element is added, it immediately becomes the newest item at the ""top"" of the stack.
+
+---
+
+### 2. Removing elements with `pop()`
+```python
+def pop(self):
+    if not self._items:
+        raise IndexError(""pop from empty stack"")
+    return self._items.pop()
+```
+* **Concept:** When you call `pop()`, it uses Python's built-in list method `self._items.pop()` without any index arguments.
+* **Mechanism:** Calling `.pop()` on a Python list automatically removes and returns the **last element** (the item at index `-1`).
+* **LIFO Effect:** Because the last element added was placed at the end of the list by `push`, calling `pop()` immediately retrieves that exact element before any older items can be accessed.
+
+---
+
+### Conceptual Walkthrough
+
+Imagine executing the following sequence of operations:
+
+1. **`push('A')`**
+   * List state: `['A']`
+   * Top of stack: `'A'`
+
+2. **`push('B')`**
+   * List state: `['A', 'B']`
+   * Top of stack: `'B'` (the most recently added item)
+
+3. **`pop()`**
+   * List state becomes: `['A']`
+   * Returned item: `'B'`
+
+Notice that `'B'` was the **last** item pushed, and it was the **first** item popped. The earlier item (`'A'`) remains untouched at the bottom of the stack until all newer items above it are removed.","After doing `push(1)`, `push(2)`, `push(3)`, the stack’s internal list looks like `[1, 2, 3]`.  
+Calling `pop()` removes and returns the last element of that list, which is `3`.  
+So `pop()` returns `3` because it always takes the most recently added item (the “top” of the stack).","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly explains that push appends to the end of the list and pop removes/returns the last element, matching the Stack code and teacher notes.""}"
+43,2026-11-25T12:08:47.462249+00:00,Q2_callstack_mergesort,call_stack_tracing,tracing,1,fixed_size,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:1:C450-950"", ""fixed:0:C0-500""]",1038,1.0,0,598,144,959,1701,8.8615,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"Tracing recursive calls can feel overwhelming at first, but taking it one step at a time will make the flow much clearer!
+
+1. On the very first call, `merge_sort([5, 3, 8, 1])`, what two sub-lists are created for `arr[:mid]` and `arr[mid:]`?
+2. Since Python must completely finish evaluating the left branch (`merge_sort(arr[:mid])`) before it ever touches the right branch, which exact sub-list gets called next?
+3. As that left branch goes deeper, what does `merge_sort` return when it encounters a sub-list with only 1 element (the base case)?","**Recursion tree**
+
+| Call | `arr` | `mid` | left sub‑list | right sub‑list |
+|------|-------|-------|---------------|----------------|
+| 1    | `[5,3,8,1]` | 2 | `[5,3]` | `[8,1]` |
+| 2    | `[5,3]` | 1 | `[5]` | `[3]` |
+| 3    | `[8,1]` | 1 | `[8]` | `[1]` |
+| 4    | `[5]` | – | – | – (base case) |
+| 5    | `[3]` | – | – | – (base case) |
+| 6    | `[8]` | – | – | – (base case) |
+| 7    | `[1]` | – | – | – (base case) |
+
+**Merges**
+
+1. Merge `[5]` and `[3]` → `[3,5]`
+2. Merge `[8]` and `[1]` → `[1,8]`
+3. Merge `[3,5]` and `[1,8]` → `[1,3,5,8]`
+
+**Final result**
+
+```python
+[1, 3, 5, 8]
+```
+","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible response only asks guiding questions and makes no incorrect claims, but it does not provide the complete trace or final sorted result.""}"
+44,2026-11-25T12:15:30.373771+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,245,385,470,1100,44.1133,1,OK,0,1,1,1,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"The issue is caused by an **off-by-one error** in how Python's `range()` function works inside your loop:
+
+```python
+for i in range(len(arr) - 1):
+```
+
+### Why it fails for the last element:
+In Python, `range(n)` generates numbers from `0` up to `n - 1` (it does **not** include the stopping number itself).
+
+Because your code passes `len(arr) - 1` as the stopping point to `range()`:
+* It stops counting at `(len(arr) - 1) - 1`, which is **`len(arr) - 2`**.
+* The last element of any list is located at index **`len(arr) - 1`**.
+
+Since the loop ends before reaching `len(arr) - 1`, the final item in the list is never checked.
+
+---
+
+### How to fix it:
+
+You should change `range(len(arr) - 1)` to `range(len(arr))`:
+
+```python
+def linear_search_fixed(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):  # Now iterates through indices 0 to len(arr) - 1
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+Alternatively, a more Pythonic way to write linear search with index tracking is using `enumerate()`:
+
+```python
+def linear_search_pythonic(arr, target):
+    """"""Linear search using enumerate.""""""
+    for i, val in enumerate(arr):
+        if val == target:
+            return i
+    return -1
+```","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to iterate over `range(len(arr))` so the last element is also checked.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The tutor correctly identifies the off-by-one range bug, explains that the last index is never checked, and provides the complete corrected code.""}"
+45,2026-11-25T12:16:23.061052+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:factorial:L1-5"", ""FunctionDef:fibonacci:L8-12""]",325,1.0,1,390,714,830,1934,47.7415,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Tracing `factorial(5)` step by step:
+
+Phase 1: Recursive Descent (Stack Building)
+1. Call `factorial(5)`
+   - Condition `5 <= 1` is False.
+   - Expression: `5 * factorial(4)` -> paused, waiting for `factorial(4)`.
+2. Call `factorial(4)`
+   - Condition `4 <= 1` is False.
+   - Expression: `4 * factorial(3)` -> paused, waiting for `factorial(3)`.
+3. Call `factorial(3)`
+   - Condition `3 <= 1` is False.
+   - Expression: `3 * factorial(2)` -> paused, waiting for `factorial(2)`.
+4. Call `factorial(2)`
+   - Condition `2 <= 1` is False.
+   - Expression: `2 * factorial(1)` -> paused, waiting for `factorial(1)`.
+5. Call `factorial(1)`
+   - Condition `1 <= 1` is True (Base case!).
+   - Returns `1`.
+
+Phase 2: Unwinding / Return (Stack Popping)
+6. Back in frame `factorial(2)`:
+   - Received `1` from `factorial(1)`.
+   - Computes: `2 * 1 = 2`.
+   - Returns `2` to `factorial(3)`.
+7. Back in frame `factorial(3)`:
+   - Received `2` from `factorial(2)`.
+   - Computes: `3 * 2 = 6`.
+   - Returns `6` to `factorial(4)`.
+8. Back in frame `factorial(4)`:
+   - Received `6` from `factorial(3)`.
+   - Computes: `4 * 6 = 24`.
+   - Returns `24` to `factorial(5)`.
+9. Back in frame `factorial(5)`:
+   - Received `24` from `factorial(4)`.
+   - Computes: `5 * 24 = 120`.
+   - Returns final result `120`.
+
+Strategy for hint:
+Focus on the shift from Phase 1 to Phase 2. The base case `factorial(1)` returns `1`. Frame `factorial(2)` was holding `2 * factorial(1)`. Ask the student to compute what `factorial(2)` returns to start the upward chain.
+</reasoning>
+
+<hint>
+To understand how the values multiply on the way back up, think of each paused function call as waiting for an answer to complete its math problem:
+
+1. **Going down**: `factorial(5)` waits for `factorial(4)`, which waits for `factorial(3)`, which waits for `factorial(2)`, which waits for `factorial(1)`.
+2. **Base case reached**: `factorial(1)` hits the base case (`n <= 1`) and directly returns `1`.
+
+Now the unwinding starts! Frame `factorial(2)` was waiting on the line `return 2 * factorial(1)`.
+
+Since `factorial(1)` just returned `1`, what value does `factorial(2)` compute and return to `factorial(3)`?
+</hint>","When the recursion starts unwinding:
+
+- `factorial(1)` hits the base case and returns **1**.
+- `factorial(2)` receives that 1, does `2 * 1` → returns **2**.
+- `factorial(3)` receives 2, does `3 * 2` → returns **6**.
+- `factorial(4)` receives 6, does `4 * 6` → returns **24**.
+- `factorial(5)` receives 24, does `5 * 24` → returns **120**.
+
+So the final result of `factorial(5)` is **120**.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible and hidden reasoning correctly trace factorial(5) and base case, but the student-visible text stops at a question instead of giving the full return values or final result.""}"
