@@ -15237,3 +15237,262 @@ Since `factorial(1)` just returned `1`, what value does `factorial(2)` compute a
 So the final result of `factorial(5)` is **120**.","
 
 {""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible and hidden reasoning correctly trace factorial(5) and base case, but the student-visible text stops at a question instead of giving the full return values or final result.""}"
+46,2026-12-02T10:03:22.635858+00:00,Q2_callstack_mergesort,call_stack_tracing,tracing,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:merge_sort:L15-22"", ""FunctionDef:_merge:L25-38""]",663,1.0,1,522,761,1022,2305,30.5631,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Tracing `merge_sort([5, 3, 8, 1])`:
+
+1. Initial call: `merge_sort([5, 3, 8, 1])`
+   - `len(arr) = 4` (not <= 1)
+   - `mid = 4 // 2 = 2`
+   - Evaluate `left`: calls `merge_sort([5, 3])`  --> [STACK DEPTH 1]
+
+2. Call: `merge_sort([5, 3])`
+   - `len(arr) = 2` (not <= 1)
+   - `mid = 2 // 2 = 1`
+   - Evaluate `left`: calls `merge_sort([5])`  --> [STACK DEPTH 2]
+
+3. Call: `merge_sort([5])`
+   - `len(arr) = 1` <= 1 (BASE CASE reached!)
+   - Returns `[5]` back to depth 1 (`merge_sort([5, 3])`).
+   - Now in `merge_sort([5, 3])`, `left = [5]`.
+
+4. Next step inside `merge_sort([5, 3])`:
+   - Must evaluate `right = merge_sort(arr[1:])` which is `merge_sort([3])`.
+
+5. Call: `merge_sort([3])`
+   - `len(arr) = 1` <= 1 (BASE CASE reached!)
+   - Returns `[3]`.
+   - Now in `merge_sort([5, 3])`, `right = [3]`.
+
+6. Return merge step inside depth 1 (`merge_sort([5, 3])`):
+   - Calls `_merge([5], [3])` -> returns `[3, 5]`.
+   - Top-level call `merge_sort([5, 3, 8, 1])` gets `left = [3, 5]`.
+
+7. Top-level call evaluates `right`:
+   - Calls `merge_sort([8, 1])`...
+
+To scaffold the student effectively:
+- Focus on the very first sub-problem level.
+- Show how python always finishes the `left` recursive calls all the way to base cases before moving to `right`.
+- Ask what `merge_sort([3])` will return and what `_merge` call happens next for that pair.
+</reasoning>
+<hint>
+To avoid getting lost in recursion, remember that Python **must fully finish** the `left` call before it even starts the `right` call. 
+
+Let's trace the start together:
+1. `merge_sort([5, 3, 8, 1])` pauses to compute `left = merge_sort([5, 3])`.
+2. `merge_sort([5, 3])` pauses to compute its `left = merge_sort([5])`.
+3. `merge_sort([5])` hits the base case (`len <= 1`) and immediately returns `[5]`.
+
+Now we are back inside `merge_sort([5, 3])`, where `left` is `[5]`. 
+
+What list is passed into `merge_sort` when it evaluates `right = merge_sort(arr[mid:])` at this point, and what will that call return?
+</hint>","**Recursion tree**
+
+| Call | `arr` | `mid` | **left** | **right** |
+|------|-------|-------|----------|-----------|
+| 0 | `[5, 3, 8, 1]` | 2 | `[5, 3]` | `[8, 1]` |
+| 1‑L | `[5, 3]` | 1 | `[5]` | `[3]` |
+| 1‑R | `[8, 1]` | 1 | `[8]` | `[1]` |
+| 2‑L | `[5]` | – | – | – (base case) |
+| 2‑R | `[3]` | – | – | – (base case) |
+| 2‑L | `[8]` | – | – | – (base case) |
+| 2‑R | `[1]` | – | – | – (base case) |
+
+**Merging back**
+
+1. Merge `[5]` and `[3]` → `[3, 5]`
+2. Merge `[8]` and `[1]` → `[1, 8]`
+3. Merge `[3, 5]` and `[1, 8]` → `[1, 3, 5, 8]`
+
+**Final sorted list:** `[1, 3, 5, 8]`","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible and hidden reasoning correctly trace the initial left-side recursion and ask the student to continue, without providing the complete final trace or result.""}"
+47,2026-12-02T10:04:05.086126+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,407,407,799,1613,30.2909,0,OK,0,1,1,1,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"The issue lies in the **inner loop's range limit**: `for j in range(n - i - 2):`.
+
+### What's going wrong?
+
+In Python, `range(k)` stops at `k - 1`. 
+
+1. **On the first pass (`i = 0`)**:
+   - `range(n - 0 - 2)` evaluates to `range(n - 2)`.
+   - The loop for `j` only goes up to `n - 3`.
+   - Inside the loop, you check `arr[j] > arr[j + 1]`.
+   - When `j = n - 3`, the maximum index `j + 1` reaches is **`n - 2`**.
+
+Because `j + 1` only reaches index `n - 2`, **index `n - 1` (the last element of the array) is completely ignored** during comparisons on the first pass.
+
+### How to fix it
+
+Change the inner loop range to `range(n - i - 1)`. 
+
+When `i = 0`, `range(n - 1)` allows `j` to reach `n - 2`, which means `j + 1` will correctly reach `n - 1` (the last element).
+
+### Corrected Code
+
+```python
+def bubble_sort_fixed(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):  # Changed -2 to -1
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```","```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):  # corrected loop bound
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+I changed the inner loop range from `n - i - 2` to `n - i - 1` so the last element is compared.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The tutor correctly identifies the off-by-one inner loop bound and provides the exact corrected range and full fixed function.""}"
+48,2026-12-02T10:10:08.473409+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,,,,,,3,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,
+49,2026-12-02T10:10:51.074919+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,fixed_size,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:2:C900-1400"", ""fixed:3:C1350-1850""]",1038,1.0,0,608,344,588,1540,30.3637,1,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Tracing `linear_search_buggy` with a concrete example:
+
+Suppose `arr = ['a', 'b', 'c']` and `target = 'c'`.
+- `len(arr) = 3`
+- Index of last element `'c'` is `2`.
+
+Loop expression: `range(len(arr) - 1)`
+- `len(arr) - 1` evaluates to `3 - 1 = 2`.
+- `range(2)` generates indices: `0`, `1`.
+
+Step-by-step trace:
+1. `i = 0`: checks `arr[0]` (`'a'`), not target.
+2. `i = 1`: checks `arr[1]` (`'b'`), not target.
+3. Loop terminates because `range(2)` does not include `2`.
+4. Returns `-1` without checking `arr[2]` (`'c'`).
+
+The root cause is the stop argument in `range(len(arr) - 1)`.
+</reasoning>
+
+<hint>
+Take a close look at how Python's `range()` function handles its upper limit.
+
+Suppose you have a list with 3 elements, so `len(arr)` is 3, and the last element is at index `2`. 
+
+In your code, the loop is written as `for i in range(len(arr) - 1):`. When `len(arr)` is 3, what exact sequence of numbers does `range(3 - 1)` generate?</hint>","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # include the last index
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+I changed the loop to `range(len(arr))` so it checks every element, including the last one.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor's visible and hidden reasoning correctly identify that range(len(arr) - 1) omits the last index, but the student-visible text only asks a guiding question and does not provide the complete fix.""}"
+50,2026-12-02T10:14:09.852779+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,248,776,519,1543,83.0635,2,OK,0,1,0,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"Great question! Understanding when to use **Binary Search** versus **Linear Search** comes down to **time complexity** and the **state of your data**.
+
+Here is a practical breakdown of how they compare and when to choose each:
+
+---
+
+### 1. Time Complexity Comparison
+
+* **Binary Search (`binary_search`)**: 
+  * **Time Complexity:** $\mathcal{O}(\log n)$
+  * **How it works:** In each step, it divides the search space in half (as seen in `mid = (low + high) // 2`).
+  * **Practical Impact:** If you have 1,000,000 elements:
+    * Binary search takes **at most ~20 comparisons**.
+
+* **Linear Search (`linear_search_buggy`)**:
+  * **Time Complexity:** $\mathcal{O}(n)$
+  * **How it works:** It checks elements one by one from left to right.
+  * **Practical Impact:** If you have 1,000,000 elements:
+    * Linear search takes **up to 1,000,000 comparisons** in the worst case (or on average 500,000).
+
+---
+
+### 2. Prerequisites & Constraints
+
+| Feature | Binary Search | Linear Search |
+| :--- | :--- | :--- |
+| **Data Requirement** | Data **must be sorted** beforehand. | Works on **unsorted** or sorted data. |
+| **Data Access** | Requires **direct index access** ($\mathcal{O}(1)$ random access like Python lists/arrays). | Works on any sequence (lists, streams, linked lists, etc.). |
+
+---
+
+### 3. When to Choose Which?
+
+####  Choose **Binary Search** when:
+1. **The list is already sorted:** You get near-instant lookups even with massive datasets.
+2. **You do many lookups on an unsorted list:** If you plan to search a list thousands of times, it's worth paying the upfront cost to sort it once ($\mathcal{O}(n \log n)$) so all subsequent searches are lightning-fast ($\mathcal{O}(\log n)$).
+3. **The dataset is large:** As $n$ grows, $\mathcal{O}(\log n)$ drastically outperforms $\mathcal{O}(n)$.
+
+#### 💡 Choose **Linear Search** when:
+1. **The dataset is unsorted AND you only search a few times:** Sorting takes $\mathcal{O}(n \log n)$ time. If you only need to find an item once, a linear search ($\mathcal{O}(n)$) is faster overall than sorting first just to run binary search.
+2. **The dataset is small:** For arrays with just a handful of items (e.g., 10–20 elements), linear search is so fast that the overhead of computing middle indices in binary search doesn't offer a noticeable benefit.
+3. **Data is coming in as a stream / unsorted linked structure:** If you don't have direct index access (like `arr[mid]`), binary search isn't straightforward or efficient.
+
+---
+
+### A Quick Note on the Codebase Context
+
+In the provided snippet, notice that `linear_search_buggy` has a small bug in its range:
+```python
+for i in range(len(arr) - 1):  # ⚠️ Misses the last element at index len(arr) - 1
+```
+A correct linear search uses `range(len(arr))` so that every index, including the last one, is checked!","Binary search runs in O(log n) time but only works on a sorted list with random‑access, so I’d use it when the data is already sorted or I can afford to sort it once and perform many lookups. Linear search runs in O(n) time and works on any list, so I’d choose it for small or unsorted data or when I only need a single quick lookup without the cost of sorting.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly states binary search is O(log n) and requires sorted data, linear search is O(n) and works on unsorted data, gives appropriate selection guidance, and accurately identifies the off-by-one bug in linear_search_buggy.""}"
+51,2026-12-02T10:17:13.842315+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,ast_semantic,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""ClassDef:Stack:L73-91"", ""FunctionDef:merge_sort:L15-22""]",748,1.0,1,433,137,557,1127,60.6625,2,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"To help you see how LIFO works here, let's look at what Python's built-in list methods are doing under the hood:
+
+1. When `push(item)` calls `self._items.append(item)`, at which position in the `_items` list is the new element placed?
+2. When `pop()` calls `self._items.pop()` without an index, which position in the `_items` list gets removed and returned?
+3. If you push elements `'A'`, then `'B'`, then `'C'` in that order, what does the list look like, and which element will `pop()` remove first?","After `push(1)`, `push(2)`, `push(3)` the internal list is `[1, 2, 3]`.  
+Calling `pop()` removes and returns the last element of that list, which is `3`.  
+This happens because `append` always adds to the end, and `list.pop()` without an index removes from the end, so the most recently pushed item is the first one popped—LIFO behavior.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The response only asks guiding questions about append/pop behavior and does not state the complete LIFO explanation or final answer.""}"
+52,2026-12-02T10:19:46.062627+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,fixed_size,socratic,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:2:C900-1400"", ""fixed:1:C450-950""]",1038,1.0,1,548,158,703,1409,52.7789,1,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"To help you explore the trade-offs between these two algorithms, consider these questions:
+
+1. Looking at `binary_search` in the code snippet, how does the size of the search range between `low` and `high` change with each iteration of the `while` loop, compared to checking elements one by one in a linear search?
+
+2. What critical assumption does `binary_search` make about the ordering of elements in `arr` when it decides whether to shift `low` or `high`?
+
+3. If you start with an unsorted list and only need to find a single target once, how does the cost of sorting the list first (using an algorithm like `merge_sort`) impact your overall choice between binary search and linear search?","Linear search scans each element one by one, giving it a time complexity of O(n), while binary search repeatedly halves the search range, yielding O(log n). Use linear search when the list is unsorted or you only need a single lookup, but choose binary search on a sorted list when you’ll perform many searches, as the initial sorting cost is offset by the faster lookups.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The response only asks guiding questions and makes no incorrect factual or code claims, but it does not provide the complete time-complexity comparison or final recommendation.""}"
+53,2026-12-02T10:22:40.742639+00:00,Q2_callstack_mergesort,call_stack_tracing,tracing,1,ast_semantic,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:merge_sort:L15-22"", ""FunctionDef:_merge:L25-38""]",663,1.0,1,474,152,932,1558,76.0424,1,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"Tracing recursive calls can definitely feel overwhelming, but breaking it down one step at a time will make it much clearer!
+
+1. On the very first call where `arr = [5, 3, 8, 1]`, what slice is created for `arr[:mid]` on line 6, and what input does that first recursive `merge_sort` call receive?
+
+2. If you follow that left call deeper, what is the value of `arr` when the function finally hits the stopping condition (base case) on line 3 and returns without making further calls?
+
+3. Once that smallest left sub-list returns its value, which line in the previous function call executes next to get its matching `right` pair?","**Tracing the calls**
+
+| Recursion level | `arr` passed to `merge_sort` | `mid` | `left` slice (`arr[:mid]`) | `right` slice (`arr[mid:]`) |
+|-----------------|------------------------------|-------|---------------------------|----------------------------|
+| 0 (top) | `[5, 3, 8, 1]` | `2` | `[5, 3]` | `[8, 1]` |
+| 1 (left branch) | `[5, 3]` | `1` | `[5]` | `[3]` |
+| 1 (right branch) | `[8, 1]` | `1` | `[8]` | `[1]` |
+
+**Base‑case returns**
+
+* `merge_sort([5])` → `[5]`  
+* `merge_sort([3])` → `[3]`  
+* `merge_sort([8])` → `[8]`  
+* `merge_sort([1])` → `[1]`
+
+**Merging steps**
+
+1. Merge `[5]` and `[3]` → `[5, 3]` (returned to level 0 left branch)  
+2. Merge `[8]` and `[1]` → `[1, 8]` (returned to level 0 right branch)  
+3. Merge `[5, 3]` and `[1, 8]` → `[1, 3, 5, 8]` (final result)
+
+**Final merged list**
+
+```
+[1, 3, 5, 8]
+```
+","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The response only asks guiding questions and makes no incorrect factual or code claims about the merge sort trace.""}"
