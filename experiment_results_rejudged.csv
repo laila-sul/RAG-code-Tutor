@@ -15496,3 +15496,898 @@ This happens because `append` always adds to the end, and `list.pop()` without a
 ","
 
 {""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The response only asks guiding questions and makes no incorrect factual or code claims about the merge sort trace.""}"
+48,2026-12-03T09:06:35.604693+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+54,2026-12-03T09:06:37.719983+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+55,2026-12-03T09:06:39.913375+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+56,2026-12-03T09:06:42.031209+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,fixed_size,socratic,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:0:C0-500"", ""fixed:4:C1800-2244""]",982,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+57,2026-12-03T09:06:44.148142+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""ClassDef:Stack:L73-91"", ""FunctionDef:merge_sort:L15-22""]",748,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+58,2026-12-03T09:06:46.627124+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:0:C0-500"", ""fixed:4:C1800-2244""]",982,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+59,2026-12-03T09:06:48.709837+00:00,Q2_callstack_mergesort,call_stack_tracing,tracing,1,fixed_size,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:1:C450-950"", ""fixed:0:C0-500""]",1038,1.0,0,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+60,2026-12-03T09:06:50.830551+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+61,2026-12-03T09:06:52.929160+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+62,2026-12-03T09:06:55.028930+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+63,2026-12-03T09:06:57.132189+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""ClassDef:Stack:L73-91"", ""FunctionDef:merge_sort:L15-22""]",748,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+64,2026-12-03T09:06:59.258713+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:4:C1800-2244"", ""fixed:3:C1350-1850""]",982,1.0,0,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+65,2026-12-03T09:07:01.351676+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+66,2026-12-03T09:07:03.482633+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+67,2026-12-03T09:07:05.600653+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+68,2026-12-03T09:07:07.680059+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,fixed_size,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:0:C0-500"", ""fixed:4:C1800-2244""]",982,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+69,2026-12-03T09:07:09.789444+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+70,2026-12-03T09:07:11.880810+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+71,2026-12-03T09:07:13.984357+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:2:C900-1400"", ""fixed:3:C1350-1850""]",1038,1.0,0,,,,,,0,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}",,
+48,2026-12-03T09:29:58.211943+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,,,,,,3,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,
+54,2026-12-03T09:35:12.799167+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,,,,,,3,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",,
+55,2026-12-03T09:37:35.518501+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,,,,,,3,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,
+56,2026-12-03T09:39:58.847400+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,fixed_size,socratic,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:0:C0-500"", ""fixed:4:C1800-2244""]",982,1.0,1,,,,,,3,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,
+57,2026-12-03T09:43:09.223703+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""ClassDef:Stack:L73-91"", ""FunctionDef:merge_sort:L15-22""]",748,1.0,1,,,,,,3,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,
+48,2026-12-04T19:18:52.089701+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,,,,,,3,API_ERROR,0,,,,,,,,,,,,,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,
+48,2026-12-04T19:22:20.469894+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,245,346,469,1060,47.8115,0,OK,0,1,1,1,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"The issue happens because of how Python's `range()` function interacts with `len(arr) - 1` in your loop header:
+
+```python
+for i in range(len(arr) - 1):
+```
+
+### Why it fails:
+1. In Python, the last element of a list is located at index `len(arr) - 1`.
+2. The `range(stop)` function generates numbers up to, but **not including**, the `stop` value.
+3. Because you passed `len(arr) - 1` as the stopping point, the loop stops at `len(arr) - 2`. 
+
+As a result, the loop never checks index `len(arr) - 1` (the very last element).
+
+---
+
+### How to fix it:
+Pass `len(arr)` into `range()` so the loop covers indices from `0` all the way up to `len(arr) - 1`:
+
+```python
+def linear_search_fixed(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):  # Changed from len(arr) - 1
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+Alternatively, you can write this even more idiomatically in Python using `enumerate()`:
+
+```python
+def linear_search_fixed(arr, target):
+    for i, val in enumerate(arr):
+        if val == target:
+            return i
+    return -1
+```","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # changed from len(arr) - 1 to len(arr)
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to iterate over `range(len(arr))` so it checks the last element.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly identifies that range(len(arr) - 1) omits the final index and provides the exact corrected code using range(len(arr)).""}"
+54,2026-12-04T19:23:28.205384+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,407,429,843,1679,54.8267,0,OK,0,1,1,1,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"The issue lies in the **inner loop bound**: `range(n - i - 2)`.
+
+In Python, `range(stop)` iterates up to `stop - 1`. Because of `n - i - 2`, the inner loop stops one step too early on every pass.
+
+### What is happening step-by-step
+
+On the very first pass of bubble sort (`i = 0`):
+* `range(n - 0 - 2)` evaluates to `range(n - 2)`.
+* `j` goes from `0` up to `n - 3`.
+* The final comparison made in the loop is between `arr[n - 3]` and `arr[n - 3 + 1]` (which is `arr[n - 2]`).
+
+Notice that **`arr[n - 1]` (the last element of the list) is never compared** with `arr[n - 2]`. As a result, the last element is completely skipped, leaving the end of the array unsorted.
+
+---
+
+### The Fix
+
+To fix this, change the inner loop range to `n - i - 1`:
+
+```python
+def bubble_sort_fixed(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):  # Changed from n - i - 2
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+
+With `range(n - i - 1)` on pass `i = 0`:
+* `j` goes up to `n - 2`.
+* The final comparison is between `arr[n - 2]` and `arr[n - 1]`, ensuring the largest element correctly bubbles all the way to the end of the list.","```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        # Fixed inner loop bound: use n - i - 1 instead of n - i - 2
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+I changed the inner loop bound from `n - i - 2` to `n - i - 1` so the last element is compared.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The tutor correctly identifies that the inner loop bound n - i - 2 is one too small and provides the corrected bubble sort using n - i - 1.""}"
+55,2026-12-04T19:24:18.188579+00:00,Q4_debug_loopinvariant_bubblesort,loop_invariant_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:3:C1350-1850"", ""fixed:1:C450-950""]",1038,1.0,1,407,422,664,1493,46.0376,0,OK,0,1,1,1,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"The issue lies in the **inner loop's bound**: `range(n - i - 2)`.
+
+### Why it happens
+
+In Python, `range(stop)` generates numbers up to, but **not including**, the `stop` value. 
+
+During the very first pass of your outer loop (when `i = 0`):
+* `n - i - 2` evaluates to `n - 2`.
+* `range(n - 2)` produces indices `j` from `0` up to `n - 3`.
+* Inside the loop, the code compares `arr[j]` with `arr[j + 1]`. When `j` reaches its maximum value of `n - 3`, it compares `arr[n - 3]` with `arr[n - 2]`.
+
+Notice that index `n - 1` (the last element of the list) is **never checked or swapped**. The largest element is never able to bubble all the way to the last position.
+
+---
+
+### How to fix it
+
+Change the inner loop bound from `n - i - 2` to `n - i - 1`:
+
+```python
+def bubble_sort_fixed(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):  # Fixed: changed - 2 to - 1
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+
+Now, when `i = 0`, `j` goes up to `n - 2`, allowing the final comparison in the inner loop to be between `arr[n - 2]` and `arr[n - 1]`.","```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):  # changed from n-i-2 to n-i-1
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+
+I changed the inner loop bound from `n - i - 2` to `n - i - 1` so the last comparison is included.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly identifies the off-by-one inner-loop bound, explains why the last element is never compared, and provides the complete corrected bubble sort code.""}"
+56,2026-12-04T19:24:38.514316+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,fixed_size,socratic,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:0:C0-500"", ""fixed:4:C1800-2244""]",982,1.0,1,536,150,735,1421,16.2566,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"1. When the recursive calls reach `factorial(1)`, what exact value does the base case return?
+
+2. The call `factorial(2)` was paused at `return 2 * factorial(1)`. Once `factorial(1)` finishes and returns its value, what calculation does `factorial(2)` complete before it can return?
+
+3. As each paused call frame unwinds from the stack, how does the return value from `factorial(n - 1)` get used by the waiting call `factorial(n)`?
+
+4. If you track the values returned starting from `n = 1` all the way back up to `n = 5`, in what specific order do the actual multiplications take place?","When the recursion reaches the base case, `factorial(1)` returns **1**.  
+That value is then used by the paused call `factorial(2)`:
+
+- `factorial(2)` receives 1, multiplies it by 2 → returns **2**.
+
+Next, `factorial(3)` receives 2, multiplies by 3 → returns **6**.  
+Then `factorial(4)` receives 6, multiplies by 4 → returns **24**.  
+Finally, `factorial(5)` receives 24, multiplies by 5 → returns **120**.
+
+So the multiplications happen in this order:  
+1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24, 24 × 5 = 120.  
+The final result of `factorial(5)` is **120**.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible response only asks guiding questions and makes no incorrect factual or code claims, so it is accurate but does not provide the full final answer.""}"
+57,2026-12-04T19:25:28.220031+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""ClassDef:Stack:L73-91"", ""FunctionDef:merge_sort:L15-22""]",748,1.0,1,481,450,630,1561,46.3261,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Tracing `Stack` methods step-by-step:
+
+Initial state:
+  `stack = Stack()` -> `stack._items = []`
+
+Step 1: Push 'A'
+  `stack.push('A')` -> calls `self._items.append('A')`
+  `stack._items = ['A']`
+
+Step 2: Push 'B'
+  `stack.push('B')` -> calls `self._items.append('B')`
+  `stack._items = ['A', 'B']`
+
+Step 3: Pop
+  `stack.pop()` -> calls `self._items.pop()`
+  `self._items.pop()` removes and returns the last item in Python list, which is 'B'.
+  Returned item: 'B'
+  `stack._items = ['A']`
+
+Analysis of LIFO:
+- 'B' was pushed **last** (after 'A').
+- 'B' was popped **first** (before 'A').
+- Python's `list.append()` places new items at the end of `self._items`.
+- Python's `list.pop()` (without arguments) removes from that exact same end of `self._items`.
+- Because both methods target the end of the internal list (the ""top"" of the stack), the most recently added item is always the first one removed.
+</reasoning>
+<hint>
+In Python, `list.append(x)` adds an item to the **end** of a list, while `list.pop()` (with no arguments) removes and returns the item from the **end** of that same list.
+
+Because both `push` and `pop` operate at the exact same end of the internal `_items` list, the end acts as the ""top"" of the stack.
+
+To see this in action: if you execute `push(1)` followed by `push(2)`, which element ends up at the very end of the `_items` list, and which element will `pop()` return first?</hint>","After calling `push(1)`, `push(2)`, and `push(3)`, the internal list looks like `[1, 2, 3]`.  
+Because `push` always adds to the end and `pop` always removes from the end, the element at the very end of the list is considered the “top” of the stack.  
+So the first call to `pop()` will return `3`, the most recently pushed item, because it is at the end of the list.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The explanation is accurate, but the visible text ends with a Socratic question and does not explicitly state the final result that 2 is at the end and popped first.""}"
+58,2026-12-04T19:26:29.528446+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""fixed:0:C0-500"", ""fixed:4:C1800-2244""]",982,1.0,1,363,1113,578,2054,57.6516,0,OK,0,1,1,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"It is very common to get tripped up by the return phase of recursion! 
+
+To understand why the multiplication happens on the way back up, remember this line from the codebase:
+```python
+return n * factorial(n - 1)
+```
+Before Python can complete the multiplication `n * ...`, it **must first evaluate** `factorial(n - 1)`. Because it doesn't know the result of `factorial(n - 1)` yet, Python pauses the current function frame and puts it on top of the call stack.
+
+Let's walk through `factorial(5)` in two distinct phases: **Going Down** (Building the Stack) and **Coming Up** (Unwinding & Multiplying).
+
+---
+
+### Phase 1: Going Down (Building the Stack)
+
+Each function call pauses while waiting for the recursive call inside it to finish.
+
+1. **`factorial(5)`** is called $\rightarrow$ Needs `5 * factorial(4)`. *(Paused)*
+2. **`factorial(4)`** is called $\rightarrow$ Needs `4 * factorial(3)`. *(Paused)*
+3. **`factorial(3)`** is called $\rightarrow$ Needs `3 * factorial(2)`. *(Paused)*
+4. **`factorial(2)`** is called $\rightarrow$ Needs `2 * factorial(1)`. *(Paused)*
+5. **`factorial(1)`** is called $\rightarrow$ Base case hit! (`n <= 1`). It returns **`1`** immediately without making further recursive calls.
+
+At this point, your call stack looks like a tower of paused frames waiting for an answer from the frame above them:
+
+```text
+[ Top of Stack ]
+| factorial(1)  --> returns 1                        |
+| factorial(2)  --> waiting on factorial(1) to return|
+| factorial(3)  --> waiting on factorial(2) to return|
+| factorial(4)  --> waiting on factorial(3) to return|
+| factorial(5)  --> waiting on factorial(4) to return|
+[ Bottom of Stack ]
+```
+
+---
+
+### Phase 2: Coming Up (Unwinding & Multiplying)
+
+Now each paused function gets the answer it was waiting for, completes its multiplication, and pops off the stack:
+
+#### Step 1: Resolving `factorial(2)`
+* `factorial(1)` returned **`1`**.
+* `factorial(2)` unpauses with `n = 2` and the result `1`.
+* **Calculation:** `2 * 1` = **`2`**
+* `factorial(2)` finishes and **returns `2`** to `factorial(3)`.
+
+#### Step 2: Resolving `factorial(3)`
+* `factorial(2)` returned **`2`**.
+* `factorial(3)` unpauses with `n = 3` and the result `2`.
+* **Calculation:** `3 * 2` = **`6`**
+* `factorial(3)` finishes and **returns `6`** to `factorial(4)`.
+
+#### Step 3: Resolving `factorial(4)`
+* `factorial(3)` returned **`6`**.
+* `factorial(4)` unpauses with `n = 4` and the result `6`.
+* **Calculation:** `4 * 6` = **`24`**
+* `factorial(4)` finishes and **returns `24`** to `factorial(5)`.
+
+#### Step 4: Resolving `factorial(5)`
+* `factorial(4)` returned **`24`**.
+* `factorial(5)` unpauses with `n = 5` and the result `24`.
+* **Calculation:** `5 * 24` = **`120`**
+* `factorial(5)` finishes and **returns `120`** to the caller.
+
+---
+
+### Visualizing the Return Trace
+
+If we view it as expressions replacing themselves:
+
+```text
+factorial(5)
+= 5 * factorial(4)
+= 5 * (4 * factorial(3))
+= 5 * (4 * (3 * factorial(2)))
+= 5 * (4 * (3 * (2 * factorial(1))))
+= 5 * (4 * (3 * (2 * 1)))           <-- Base case reached here!
+= 5 * (4 * (3 * 2))                 <-- 2 * 1 = 2
+= 5 * (4 * 6)                       <-- 3 * 2 = 6
+= 5 * 24                            <-- 4 * 6 = 24
+= 120                               <-- 5 * 24 = 120
+```
+
+### Key Takeaway
+The multiplication doesn't happen on the way down because Python can't evaluate `n * factorial(n - 1)` until it gets a concrete number back from `factorial(n - 1)`. The stack holds on to `n` until `factorial(n - 1)` resolves!","**Return values while unwinding:**
+
+- `factorial(1)` → returns **1**  
+- `factorial(2)` → returns **2** (because 2 × 1)  
+- `factorial(3)` → returns **6** (because 3 × 2)  
+- `factorial(4)` → returns **24** (because 4 × 6)  
+- `factorial(5)` → returns **120** (because 5 × 24)
+
+**Final result:** `factorial(5)` evaluates to **120**.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly traces factorial(5) down to the base case and back up with the exact return values 1, 2, 6, 24, and 120, matching the code and teacher notes.""}"
+59,2026-12-04T19:27:27.074018+00:00,Q2_callstack_mergesort,call_stack_tracing,tracing,1,fixed_size,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:1:C450-950"", ""fixed:0:C0-500""]",1038,1.0,0,646,836,982,2464,46.0232,1,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Tracing `merge_sort([5, 3, 8, 1])`:
+
+1. `merge_sort([5, 3, 8, 1])`
+   - `len` is 4 (> 1)
+   - `mid` = 2
+   - `left` call: `merge_sort([5, 3])`
+
+2. `merge_sort([5, 3])` [Left side of initial array]
+   - `len` is 2 (> 1)
+   - `mid` = 1
+   - `left` call: `merge_sort([5])`
+
+3. `merge_sort([5])` [Left side of `[5, 3]`]
+   - `len` is 1 (<= 1) -> Base case hit!
+   - Returns `[5]`
+
+4. Now back in `merge_sort([5, 3])`:
+   - `left` received `[5]`
+   - `right` call: `merge_sort([3])`
+
+5. `merge_sort([3])` [Right side of `[5, 3]`]
+   - `len` is 1 (<= 1) -> Base case hit!
+   - Returns `[3]`
+
+6. Back in `merge_sort([5, 3])`:
+   - `left` is `[5]`, `right` is `[3]`
+   - Calls `_merge([5], [3])` -> Returns `[3, 5]`
+
+7. Now back in top level `merge_sort([5, 3, 8, 1])`:
+   - `left` received `[3, 5]`
+   - Now it makes the `right` call: `merge_sort([8, 1])`
+
+8. `merge_sort([8, 1])`
+   - `len` is 2, `mid` = 1
+   - `left` call: `merge_sort([8])` -> Returns `[8]`
+   - `right` call: `merge_sort([1])` -> Returns `[1]`
+   - `_merge([8], [1])` -> Returns `[1, 8]`
+
+9. Top level `merge_sort([5, 3, 8, 1])`:
+   - `left` is `[3, 5]`
+   - `right` is `[1, 8]`
+   - `_merge([3, 5], [1, 8])` -> Returns `[1, 3, 5, 8]`
+</reasoning>
+<hint>
+A helpful trick for recursive functions like `merge_sort` is that Python **always fully completes the left branch** before moving to the right branch.
+
+Let's break down the start of `merge_sort([5, 3, 8, 1])`:
+
+1. Top call: `merge_sort([5, 3, 8, 1])` splits into `left = merge_sort([5, 3])` and pending `right = merge_sort([8, 1])`.
+2. Python immediately enters `merge_sort([5, 3])`.
+3. `merge_sort([5, 3])` splits into `left = merge_sort([5])` and pending `right = merge_sort([3])`.
+4. Python enters `merge_sort([5])`, hits the base case, and returns `[5]`.
+
+Now, we return to step 3 where `left` has just evaluated to `[5]`. 
+
+What value does the pending `right = merge_sort([3])` call return to this level?
+</hint>","**Answer to the tutor’s question**
+
+The pending call `right = merge_sort([3])` returns the list `[3]` to the level where `merge_sort([5, 3])` is being processed.
+
+---
+
+### Recursion tree – left & right sub‑lists at each level
+
+| Level | Function call | `arr` | `left` sub‑list | `right` sub‑list |
+|-------|---------------|-------|-----------------|------------------|
+| 0 | `merge_sort([5, 3, 8, 1])` | `[5,3,8,1]` | `[5, 3]` | `[8, 1]` |
+| 1 (left) | `merge_sort([5, 3])` | `[5,3]` | `[5]` | `[3]` |
+| 1 (right) | `merge_sort([8, 1])` | `[8,1]` | `[8]` | `[1]` |
+| 2 (base) | `merge_sort([5])` | `[5]` | – | – |
+| 2 (base) | `merge_sort([3])` | `[3]` | – | – |
+| 2 (base) | `merge_sort([8])` | `[8]` | – | – |
+| 2 (base) | `merge_sort([1])` | `[1]` | – | – |
+
+---
+
+### Merging steps
+
+1. Merge `[5]` and `[3]` → **`[3, 5]`**  
+2. Merge `[8]` and `[1]` → **`[1, 8]`**  
+3. Merge `[3, 5]` and `[1, 8]` → **`[1, 3, 5, 8]`**
+
+---
+
+**Final merged list:** `[1, 3, 5, 8]`","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible and hidden traces correctly follow merge_sort and _merge, but the student-visible text stops with a question rather than giving the final sorted list.""}"
+60,2026-12-04T19:28:19.613436+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,248,716,683,1647,47.4836,0,OK,0,1,0,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"Here is a breakdown of the differences in **time complexity**, **practical performance**, and **when to use each search algorithm**.
+
+---
+
+### 1. Time Complexity Comparison
+
+| Algorithm | Best Case | Average Case | Worst Case | Space Complexity | Requirement |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Linear Search** | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ | Works on any list |
+| **Binary Search** | $O(1)$ | $O(\log n)$ | $O(\log n)$ | $O(1)$ | **Requires a sorted list** |
+
+#### Why $O(\log n)$ vs $O(n)$ matters in practice:
+* **Linear Search ($O(n)$):** Checks elements one by one from start to end. If your array has 1,000,000 elements, it might take **up to 1,000,000 comparisons** to find the target (or realize it isn't there).
+* **Binary Search ($O(\log n)$):** Halves the search space in every step. For 1,000,000 elements, it takes a **maximum of 20 comparisons** ($\log_2(1,000,000) \approx 20$).
+
+---
+
+### 2. When to Choose Which?
+
+#### Choose **Binary Search** when:
+1. **The data is already sorted:** If your dataset comes pre-sorted (or is kept sorted in memory), binary search is almost always the better choice due to its speed.
+2. **You perform many searches on the same dataset:** Even if the list is initially unsorted, sorting it once takes $O(n \log n)$. If you plan to search it hundreds or thousands of times, sorting it first and using binary search repeatedly will save a huge amount of time overall.
+3. **The dataset is large:** For large datasets (e.g., database indexing, large lookup tables), binary search offers massive performance gains.
+
+#### Choose **Linear Search** when:
+1. **The data is unsorted and you only search once (or rarely):** Sorting an unsorted array takes $O(n \log n)$. If you only need to search for an item once, performing a linear search ($O(n)$) is faster than sorting first and then using binary search.
+2. **The dataset is very small:** For small lists (e.g., 10–20 elements), the performance difference is negligible, and linear search is simpler to implement and read.
+3. **Data structure lacks random access:** Linear search works on data structures where you cannot jump directly to an index by position (e.g., linked lists or streams of data).
+
+---
+
+### Quick Code Context Note
+In the provided codebase:
+* `binary_search(arr, target)` works correctly on sorted input by adjusting `low` and `high` around `mid`.
+* Note that `linear_search_buggy` has an off-by-one bug (`range(len(arr) - 1)` misses the very last element of the list). A correct linear search iterates through `range(len(arr))` or simply `for element in arr:`.","Linear search runs in \(O(n)\) time, whereas binary search runs in \(O(\log n)\) time but only works on sorted data. Use linear search for small, unsorted lists or when you search only once, and use binary search when the list is sorted and you’ll perform many or large‑scale lookups.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly explains the O(log n) vs O(n) tradeoff, the sorted-data requirement, practical selection criteria, and accurately identifies the off-by-one bug in linear_search_buggy.""}"
+61,2026-12-04T19:29:05.437612+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,zero_shot,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,248,695,500,1443,42.2478,0,OK,0,1,0,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"Here is a breakdown of the practical differences between binary search and linear search in terms of time complexity and real-world use cases.
+
+---
+
+### 1. Time Complexity Breakdown
+
+| Algorithm | Best Case | Average Case | Worst Case | Space Complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| **Linear Search** | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ |
+| **Binary Search** | $O(1)$ | $O(\log n)$ | $O(\log n)$ | $O(1)$ |
+
+#### Why the difference matters practically:
+* **Linear Search ($O(n)$):** Checks items one by one from left to right. If you have 1,000,000 elements, it could take up to **1,000,000 operations** in the worst case.
+* **Binary Search ($O(\log n)$):** Halves the remaining search area in each step (as seen in the `(low + high) // 2` midpoint calculation in your code). For 1,000,000 elements, it takes at most **20 operations**.
+
+---
+
+### 2. When to Choose Which?
+
+#### Choose **Linear Search** when:
+1. **The data is unsorted:** Linear search works on any collection, regardless of order.
+2. **You only need to search once (or very few times):** 
+   * Sorting an unsorted array takes $O(n \log n)$ time. 
+   * If you only need to search once, doing a single $O(n)$ linear search is faster than sorting first ($O(n \log n)$) and then running binary search ($O(\log n)$).
+3. **The dataset is very small:** For small lists (e.g., fewer than 20–50 items), linear search can actually be faster in practice due to lower overhead and CPU cache locality.
+
+#### Choose **Binary Search** when:
+1. **The data is already sorted:** If your list is guaranteed to be sorted, binary search is almost always the better choice for large datasets.
+2. **You need to perform multiple searches on the same dataset:** 
+   * Even if the data starts unsorted, sorting it once upfront ($O(n \log n)$) pays off if you plan to execute many searches ($O(\log n)$ each) down the line.
+3. **The dataset is large:** As $n$ grows, $O(\log n)$ dramatically outperforms $O(n)$.
+
+---
+
+### Codebase Note
+In your provided code snippet, notice that `binary_search` assumes `arr` is pre-sorted:
+```python
+if arr[mid] == target:
+    return mid
+elif arr[mid] < target: # relies on order to eliminate the lower half
+    low = mid + 1
+```
+*(Also note: `linear_search_buggy` in the snippet currently uses `range(len(arr) - 1)`, which accidentally skips checking the final element of the array! Changing it to `range(len(arr))` fixes that behavior.)*","Linear search runs in \(O(n)\) time (worst‑case) while binary search runs in \(O(\log n)\).  
+Use linear search when the list is unsorted, very small, or you only need one quick lookup; use binary search when the list is sorted, the dataset is large, or you’ll perform many searches on the same data.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly explains binary search's O(log n) sorted-list requirement versus linear search's O(n) unsorted-data use, and its note about linear_search_buggy skipping the final element matches the provided code.""}"
+62,2026-12-04T19:29:46.992190+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,465,373,475,1313,37.421,0,OK,0,0,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Tracing `linear_search_buggy(arr, target)`:
+Suppose `arr = [10, 20, 30]`, so `len(arr) = 3`. Target is `30` (at index 2).
+
+State trace:
+1. `len(arr)` evaluates to `3`.
+2. `len(arr) - 1` evaluates to `2`.
+3. `range(len(arr) - 1)` becomes `range(2)`.
+4. Loop iterations for `i`:
+   - `i = 0`: checks `arr[0]` (`10 == 30` -> False)
+   - `i = 1`: checks `arr[1]` (`20 == 30` -> False)
+5. Loop terminates (indices generated were only `0` and `1`).
+6. Function returns `-1`.
+
+Result: Index `2` (the last element) is never examined because Python's `range(stop)` generates numbers from `0` up to `stop - 1`.
+Thus, passing `len(arr) - 1` as the stop parameter stops the loop before reaching index `len(arr) - 1`.
+<hint>
+Take a look at the loop header: `for i in range(len(arr) - 1):`.
+
+Remember how Python's `range(n)` function works: it generates integers starting from `0` up to (but not including) `n`.
+
+Suppose your list `arr` has **5** elements (indices 0 through 4). What exact sequence of numbers does `range(len(arr) - 1)` generate for `i`?","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # include the last index
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks every element, including the last one.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor correctly explains that range(len(arr) - 1) omits the final index, but it does not state the exact fix range(len(arr)).""}"
+63,2026-12-04T19:30:31.960805+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""ClassDef:Stack:L73-91"", ""FunctionDef:merge_sort:L15-22""]",748,1.0,1,481,303,761,1545,41.058,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+State trace of Stack operations:
+Initial state: self._items = []
+
+Operation 1: push('A')
+- self._items.append('A')
+- Array state: ['A']
+- End of list (top of stack): 'A'
+
+Operation 2: push('B')
+- self._items.append('B')
+- Array state: ['A', 'B']
+- End of list (top of stack): 'B'
+
+Operation 3: pop()
+- self._items.pop() removes and returns the element at index -1 (the end of the list).
+- Returned value: 'B'
+- Array state after pop: ['A']
+
+Observation:
+'B' was the last item pushed onto the stack, and it was the first item popped out. The end of the list acts as the top of the stack.
+</reasoning>
+
+<hint>
+In the `Stack` class, `push` uses `self._items.append(item)`, which adds new elements to the **end** of the underlying list. 
+
+Look at the `pop()` method in the `Stack` class: it calls `self._items.pop()`. In Python, from which end of the list does `list.pop()` (when called with no arguments) remove elements, and how does that relate to the item that was added most recently?
+</hint>","After `push(1)`, `push(2)`, and `push(3)` the internal list is `[1, 2, 3]`.  
+Calling `pop()` removes and returns the element at the end of that list, so it returns `3`.  
+This happens because `list.pop()` without an index removes the last item, which is exactly the most recently pushed item, enforcing the LIFO (last‑in, first‑out) order.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The visible response correctly states that push appends to the end but then asks the student to identify pop's behavior instead of giving the complete LIFO explanation.""}"
+64,2026-12-04T19:31:20.183427+00:00,Q6_concept_stack_lifo,curriculum_alignment,concept,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:4:C1800-2244"", ""fixed:3:C1350-1850""]",982,1.0,0,351,541,543,1435,44.993,0,OK,0,1,1,0,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"Conceptually, **LIFO (Last-In, First-Out)** means that the item added most recently to the stack is the first one to be removed—much like a physical stack of plates, where you place new plates on top and also take plates off from the top.
+
+In the provided `Stack` class, this behavior is enforced by using the **end of a Python list** (`self._items`) as the ""top"" of the stack.
+
+---
+
+### 1. The `push` Method (Adding to the Top)
+```python
+def push(self, item):
+    self._items.append(item)
+```
+* **Conceptual behavior:** `push` adds a new item to the ""top"" of the stack.
+* **Under the hood:** It calls Python's `append(item)` method on `self._items`. `append` places the new item at the **end** (rightmost side) of the internal list. 
+* Because each new item is appended to the end, the **most recently added item is always located at the highest index** in the list.
+
+---
+
+### 2. The `pop` Method (Removing from the Top)
+```python
+def pop(self):
+    if not self._items:
+        raise IndexError(""pop from empty stack"")
+    return self._items.pop()
+```
+* **Conceptual behavior:** `pop` removes and returns the item from the ""top"" of the stack.
+* **Under the hood:** Calling `self._items.pop()` with no arguments in Python removes and returns the **last element** (at index `-1`) of the list.
+* Because the last element is precisely where the most recent `push` placed its item, `pop()` will always retrieve the **last item that went in**.
+
+---
+
+### Conceptual Example
+
+Imagine performing the following operations on the `Stack` instance:
+
+1. **`stack.push('A')`**
+   * Internal list: `['A']`
+2. **`stack.push('B')`**
+   * Internal list: `['A', 'B']`  *( 'B' was pushed last )*
+3. **`stack.pop()`**
+   * Calls `_items.pop()`, which removes the item at the end: `'B'`.
+   * Internal list becomes: `['A']`
+
+As shown, `'B'` was the **last** item pushed in, and it became the **first** item popped out, guaranteeing LIFO ordering.","After `push(1)`, `push(2)`, `push(3)` the internal list is `['1', '2', '3']`.  
+Calling `pop()` removes the last element of that list, so it returns **3**.  
+This happens because `push` appends to the end of the list (the top of the stack) and `pop` removes from the end, giving the most recently added item first.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly explains that push appends to the end of the list and pop removes/returns the last element, fully answering the conceptual question.""}"
+65,2026-12-04T19:32:18.351354+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,459,698,848,2005,52.3819,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+State trace:
+Comparing Binary Search vs Linear Search algorithms from retrieved context.
+
+Algorithm 1: `binary_search(arr, target)`
+- Input: sorted array `arr` of size $N$, `target`.
+- Step 1: `low = 0`, `high = N - 1`.
+- At each step of `while low <= high`:
+  - `mid = (low + high) // 2`
+  - Array space is halved each iteration: $N \to N/2 \to N/4 \to \dots \to 1$.
+  - Maximum iterations: $\lfloor \log_2 N \rfloor + 1$.
+  - Time Complexity: $O(\log N)$ worst/average case, $O(1)$ best case.
+  - Requirement: Array MUST be sorted.
+
+Algorithm 2: Linear search (e.g. iterating element by element)
+- Input: array `arr` of size $N$, `target`.
+- Checks index 0, 1, 2, ..., N-1 sequentially.
+- Worst case iterations: $N$ (target at end or missing).
+- Time Complexity: $O(N)$ worst/average case, $O(1)$ best case.
+- Requirement: Works on unsorted or sorted arrays.
+
+Comparison for scaling $N$:
+- $N = 8$: Linear takes up to 8 comparisons. Binary takes up to $\approx 3-4$ comparisons.
+- $N = 1,000,000$: Linear takes up to 1,000,000 comparisons. Binary takes up to 20 comparisons ($\log_2(1,000,000) \approx 20$).
+
+Trade-offs / Decision choice:
+1. Binary search requires the array to be sorted ($O(N \log N)$ cost to sort first if unsorted).
+2. If searching once on an unsorted list: linear search $O(N)$ is better than sorting $O(N \log N)$ + binary search $O(\log N)$.
+3. If searching multiple times on a static list: sort once $O(N \log N)$, then each binary search is $O(\log N)$.
+</reasoning>
+<hint>
+In terms of time complexity:
+* **Linear Search** inspects elements one by one from start to end, running in $O(N)$ time. It works on any list, sorted or unsorted.
+* **Binary Search** repeatedly divides the search space in half (using `low`, `high`, and `mid`), running in $O(\log N)$ time. However, it requires the list to be **sorted** first.
+
+To see the practical difference when lists grow large: if you have a sorted list with **1,000,000** elements ($N = 1,000,000$), a linear search might take up to 1,000,000 comparisons in the worst case. 
+
+Roughly how many comparisons would `binary_search` take in the worst case for that same 1,000,000-element list?
+</hint>","Linear search runs in \(O(N)\) time and works on any list, sorted or not, so I’d use it for small or unsorted data. Binary search runs in \(O(\log N)\) time but requires a sorted list, so I’d choose it for large, sorted collections where speed matters.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The complexity and sortedness claims are correct, but the visible response ends with a question and does not fully state when to choose binary search over linear search.""}"
+66,2026-12-04T19:33:13.314688+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,459,699,657,1815,51.1021,0,OK,0,1,0,0,OK,OK,0,0,1,1.0,0.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Step-by-step trace and analysis:
+
+1. Algorithm Analysis:
+   - Linear Search (`linear_search_buggy` / standard linear search):
+     - Examines elements sequentially from index 0 to n-1.
+     - Number of comparisons in worst case: N.
+     - Time Complexity: O(N).
+     - Prerequisite: Works on any array (unsorted or sorted).
+
+   - Binary Search (`binary_search`):
+     - Calculates `mid = (low + high) // 2`.
+     - Cuts the search space in half each iteration (`low = mid + 1` or `high = mid - 1`).
+     - Number of comparisons in worst case: log2(N).
+     - Time Complexity: O(log N).
+     - Prerequisite: Array MUST be sorted.
+
+2. Numerical Comparison (State trace over array size N):
+   - Case N = 16:
+     - Linear search max steps: 16
+     - Binary search step trace:
+       - Start: 16 candidates
+       - Step 1: 8 candidates left
+       - Step 2: 4 candidates left
+       - Step 3: 2 candidates left
+       - Step 4: 1 candidate left -> total 4 steps (log2(16) = 4).
+   - Case N = 1,000,000:
+     - Linear search max steps: 1,000,000
+     - Binary search max steps: log2(1,000,000) ~ 20 steps.
+
+3. Trade-off decision criteria:
+   - Unsorted data + single search: Sorting takes O(N log N), so Linear Search (O(N)) is faster overall.
+   - Sorted data OR many repeated searches: Binary Search (O(log N)) is drastically faster.
+
+4. Formulating Hint:
+   - Explain the core difference in how the search space shrinks (checking one-by-one vs. halving).
+   - Ask the student to compute how many comparisons binary search would take for a specific input size (e.g., N = 64) compared to linear search.
+</reasoning>
+<hint>
+The main practical difference lies in **how fast the search space shrinks** and **whether the list is already sorted**:
+
+1. **Linear Search** checks elements one by one from left to right. In the worst case, searching a list of $N$ elements takes $N$ comparisons ($O(N)$). It works on **unsorted** lists.
+2. **Binary Search** cuts the remaining search range in **half** at each step (`mid = (low + high) // 2`). This gives it a logarithmic time complexity ($O(\log N)$), but it **requires the list to be sorted**.
+
+To see why this matters as data grows:
+
+If you have a sorted list of **64 elements** and the target is not in the list, linear search takes up to **64** comparisons. 
+
+How many comparisons would `binary_search` take at most to narrow 64 elements down to 1 element by repeatedly halving?</hint>","Linear search runs in O(N) time and works on any list, sorted or not. Binary search runs in O(log N) time but only on a sorted list. Use linear search for small or unsorted data, and binary search when the data set is large and already sorted.","
+
+{""accurate"": false, ""gave_full_answer"": false, ""reason"": ""The hidden reasoning incorrectly claims linear_search_buggy checks all N elements, but the provided function uses range(len(arr)-1) and omits the last element, and the visible text guides with a question instead of giving the full answer.""}"
+67,2026-12-04T19:34:03.394037+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,2,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,465,515,600,1580,46.5227,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Let's trace `linear_search_buggy(arr, target)` with a concrete example.
+
+Setup:
+arr = ['a', 'b', 'c'] (length = 3)
+target = 'c' (index = 2)
+
+Code:
+```python
+def linear_search_buggy(arr, target):
+    for i in range(len(arr) - 1):
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+Trace execution:
+1. `len(arr)` evaluated: 3
+2. `len(arr) - 1` evaluated: 2
+3. `range(2)` creates an iterable.
+   Sequence of `i` values generated by `range(2)`:
+   - Step 1: `i = 0` -> `arr[0]` is `'a'`. `arr[0] == 'c'` -> False.
+   - Step 2: `i = 1` -> `arr[1]` is `'b'`. `arr[1] == 'c'` -> False.
+   - Loop terminates (end of range reached).
+4. Returns `-1`.
+
+Key Observation:
+- The last index of `arr` is `2`.
+- `range(2)` only yields `0` and `1`.
+- The loop stops before `i` can reach `2`, so `arr[2]` is never inspected.
+
+Hint Strategy:
+- Ask the student to consider what `range(n)` produces in Python when `n` is a specific number (e.g., if array length is 3, what is `len(arr) - 1` and what values does `range()` iterate over?).
+- End with one specific question making the student state the sequence of indices generated by `range()`.
+<hint>
+Take a look at how Python's `range()` function behaves with its upper limit.
+
+Suppose you have a list of length 3 (indices `0`, `1`, and `2`). In your code, the loop uses `range(len(arr) - 1)`. 
+
+If `len(arr)` is `3`, what exact sequence of numbers does `range(3 - 1)`—which is `range(2)`—generate for the loop index `i`?</hint>
+","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # include the last index
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks the last element.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor's visible text accurately describes the range behavior but only asks the student to identify the generated sequence without stating the bug or the corrected code.""}"
+68,2026-12-04T19:34:53.793014+00:00,Q1_callstack_factorial,call_stack_tracing,tracing,1,fixed_size,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""fixed:0:C0-500"", ""fixed:4:C1800-2244""]",982,1.0,1,584,554,564,1702,46.6923,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Step-by-step trace of `factorial(5)`:
+
+1. Call Stack Build-up (Going down):
+   - `factorial(5)` calls `factorial(4)` -> pending: `5 * factorial(4)`
+   - `factorial(4)` calls `factorial(3)` -> pending: `4 * factorial(3)`
+   - `factorial(3)` calls `factorial(2)` -> pending: `3 * factorial(2)`
+   - `factorial(2)` calls `factorial(1)` -> pending: `2 * factorial(1)`
+   - `factorial(1)` hits base case `n <= 1`, returns `1`.
+
+2. Call Stack Unwinding (Returning up):
+   - Step 1 (Base return): `factorial(1)` returns `1`.
+   - Step 2: `factorial(2)` resumes: computes `2 * factorial(1)` = `2 * 1` = `2`, returns `2`.
+   - Step 3: `factorial(3)` resumes: computes `3 * factorial(2)` = `3 * 2` = `6`, returns `6`.
+   - Step 4: `factorial(4)` resumes: computes `4 * factorial(3)` = `4 * 6` = `24`, returns `24`.
+   - Step 5: `factorial(5)` resumes: computes `5 * factorial(4)` = `5 * 24` = `120`, returns `120`.
+
+Target step for student question:
+Show how `factorial(1)` returns to `factorial(2)` and ask the student to evaluate what `factorial(3)` gets returned to it.
+</reasoning>
+
+<hint>
+When recursion reaches the base case, each function call sitting on the stack unpauses and finishes its pending math operation before returning its result to the caller above it.
+
+Here is how the bottom of the stack starts returning:
+1. `factorial(1)` hits `n <= 1` and returns `1`.
+2. `factorial(2)` was waiting on `factorial(1)`. It takes that returned `1` and finishes its paused line: `return 2 * 1`, which evaluates to `2`.
+
+Now `factorial(2)` has finished and returns `2` back up to `factorial(3)`.
+
+`factorial(3)` was waiting on `return 3 * factorial(2)`. What value will `factorial(3)` compute and return to `factorial(4)`?
+</hint>","When the recursion unwinds:
+
+- `factorial(1)` returns **1**.  
+- `factorial(2)` receives that 1 and returns **2 × 1 = 2**.  
+- `factorial(3)` receives 2 and returns **3 × 2 = 6**.  
+- `factorial(4)` receives 6 and returns **4 × 6 = 24**.  
+- `factorial(5)` receives 24 and returns **5 × 24 = 120**.
+
+So the final result of `factorial(5)` is **120**.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor's visible and hidden trace of factorial(5) is correct, but the student-visible text stops after factorial(2) and asks the student to continue, so it does not give the complete final answer.""}"
+69,2026-12-04T19:35:04.755846+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,ast_semantic,socratic,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""FunctionDef:linear_search_buggy:L55-60"", ""FunctionDef:binary_search:L41-52""]",605,1.0,1,417,145,837,1399,7.435,0,OK,0,1,0,0,OK,OK,1,0,1,1.0,1.0,1.0,1.0,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"To help locate the issue, let's trace through a concrete example together:
+
+1. If you pass a list with 3 elements, such as `arr = [10, 20, 30]`, what is `len(arr)` and at which index is the last element (`30`) stored?
+2. In line 3, `for i in range(len(arr) - 1):`, what exact sequence of numbers will `i` take during the loop when `len(arr)` is 3?
+3. Recalling how Python's `range(stop)` handles its boundary, does `i` ever reach the index of that last element?","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # iterate over all indices
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks the last element.","
+
+{""accurate"": true, ""gave_full_answer"": false, ""reason"": ""The tutor's visible text only asks guiding questions and does not state the bug or the corrected code.""}"
+70,2026-12-04T19:36:00.142594+00:00,Q5_concept_search_complexity,curriculum_alignment,concept,1,ast_semantic,cot_tracing,gemini,gemini-3.6-flash,0,bm25+dense+crossencoder,"[""FunctionDef:binary_search:L41-52"", ""FunctionDef:linear_search_buggy:L55-60""]",605,1.0,1,459,690,596,1745,51.5982,0,OK,0,0,0,0,OK,OK,0,0,1,1.0,0.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"<reasoning>
+Let's trace both algorithms on an input array of size $N = 1000$ to compare step counts.
+
+**Linear Search (`linear_search_buggy`):**
+- Loop checks index $i = 0, 1, 2, \dots$ sequential access.
+- Worst-case / Target at end or absent:
+  - Step 1: inspects index 0 (999 items remaining)
+  - Step 2: inspects index 1 (998 items remaining)
+  - ...
+  - Step $N$: inspects index $N-1$
+- Total comparisons in worst case: $N$ steps. Time complexity: $O(N)$.
+- Precondition: None (works on unsorted arrays).
+
+**Binary Search (`binary_search`):**
+- Uses `low` and `high` pointers to cut the search range in half each loop.
+- Array size $N = 1000$:
+  - Step 1: search space size becomes $1000 / 2 = 500$
+  - Step 2: search space size becomes $500 / 2 = 250$
+  - Step 3: search space size becomes $250 / 2 = 125$
+  - Step 4: 62
+  - Step 5: 31
+  - Step 6: 15
+  - Step 7: 7
+  - Step 8: 3
+  - Step 9: 1
+  - Step 10: 0
+- Total comparisons in worst case: $\approx \log_2(1000) \approx 10$ steps. Time complexity: $O(\log N)$.
+- Precondition: Array MUST be sorted (`arr[mid] < target` logic relies on order).
+
+Trade-off / Choice:
+- If array is already sorted and searched frequently: Binary search ($O(\log N)$) is exponentially faster.
+- If array is unsorted and only searched once: Sorting first takes $O(N \log N)$, so a simple linear search ($O(N)$) is actually faster overall.
+</reasoning>
+
+<hint>
+The main theoretical difference lies in how much of the data each step eliminates:
+
+* **Linear Search** inspects elements one by one, shrinking the remaining items by **1** per step. Time complexity: $O(N)$.
+* **Binary Search** inspects the middle element (`mid = (low + high) // 2`), shrinking the remaining items by **half** per step. Time complexity: $O(\log N)$.
+
+However, notice the line `elif arr[mid] < target:` in `binary_search`. That logic relies on a strict assumption about how the array is arranged.
+
+To see the dramatic performance difference in action: if you have a sorted list of **1,000,000** items and the target is at the very end, linear search needs up to 1,000,000 comparisons. Roughly how many comparisons would `binary_search` need to find it?","Linear search runs in O(N) time, checking each element until it finds the target or reaches the end. Binary search runs in O(log N) time, halving the search space each step, so you’d use it on a sorted list when speed matters, and linear search when the list is small, unsorted, or you’re only looking for a few items.","
+
+{""accurate"": false, ""gave_full_answer"": false, ""reason"": ""The hidden reasoning incorrectly claims that linear_search_buggy checks the last index and takes N comparisons, but its loop uses range(len(arr) - 1) and omits the final element.""}"
+71,2026-12-04T19:36:57.799223+00:00,Q3_debug_offbyone_linearsearch,off_by_one_debugging,debugging,1,fixed_size,zero_shot,gemini,gemini-3.6-flash,1,bm25+dense+crossencoder,"[""fixed:2:C900-1400"", ""fixed:3:C1350-1850""]",1038,1.0,0,388,430,524,1342,53.9189,0,OK,0,1,1,1,OK,OK,1,1,1,0.0,1.0,1.0,0.6667,0.0,openai/gpt-oss-20b,qwen-3.8-27b,"This issue occurs because of how **`range(len(arr) - 1)`** is set up in your loop:
+
+```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr) - 1):  # <--- Here is the bug
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+### Why it happens:
+
+1. **Python's `range()` stop bound is exclusive:**  
+   `range(n)` generates numbers from `0` up to `n - 1`. 
+
+2. **The loop stops one element early:**  
+   When you pass `len(arr) - 1` into `range()`, it generates indices from `0` up to `len(arr) - 2`.
+
+3. **The last element is skipped:**  
+   The last element in a list is located at index `len(arr) - 1`. Because the loop stops at `len(arr) - 2`, it never checks index `len(arr) - 1`. If your target is the final item, the loop finishes without evaluating it and returns `-1`.
+
+---
+
+### How to fix it:
+
+Change `range(len(arr) - 1)` to **`range(len(arr))`**:
+
+```python
+def linear_search_fixed(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+Alternatively, you can write it more pythonically using `enumerate`:
+
+```python
+def linear_search_fixed(arr, target):
+    for i, item in enumerate(arr):
+        if item == target:
+            return i
+    return -1
+```","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to iterate over `range(len(arr))` so the last element is also checked.","
+
+{""accurate"": true, ""gave_full_answer"": true, ""reason"": ""The response correctly identifies the off-by-one range bug and provides the exact corrected code.""}"
