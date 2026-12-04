@@ -217,12 +217,75 @@ def main():
         print(prow.round(4).to_string(index=False))
         prow.to_csv("table_provider_contrast.csv", index=False)
 
+    print("\n=== By backend: quality, cost and format compliance ===")
+    brow = []
+    for prov, grp in df.groupby("provider"):
+        lo, hi = boot_ci(grp["P"])
+        cotg = grp[grp.prompt_strategy == "cot_tracing"]
+        brow.append({"provider": prov, "n": len(grp), "P": grp["P"].mean(), "P_ci_lo": lo, "P_ci_hi": hi,
+                     "L_mean": grp["latency_seconds"].mean(), "L_median_raw": grp["latency_raw"].median(),
+                     "T_mean": grp["total_tokens"].mean(), "reasoning_tokens_mean": grp["reasoning_tokens"].mean(),
+                     "cot_tag_share": cotg["format_ok"].mean(), "cot_P1": cotg["P1_scaffolding"].mean()})
+    bprov = pd.DataFrame(brow)
+    print(bprov.round(3).to_string(index=False))
+    bprov.to_csv("table_by_provider.csv", index=False)
+
+    pp = []
+    for (prov, pname), grp in df.groupby(["provider", "prompt_strategy"]):
+        lo, hi = boot_ci(grp["P"])
+        pp.append({"provider": prov, "prompt_strategy": pname, "n": len(grp), "P": grp["P"].mean(),
+                   "P_ci_lo": lo, "P_ci_hi": hi})
+    pp = pd.DataFrame(pp)
+    pp.to_csv("table_by_provider_prompt.csv", index=False)
+
+    print("\n=== Main effects within each backend ===")
+    erow = []
+    for prov in sorted(df["provider"].unique()):
+        sub = df[df["provider"] == prov]
+        for factor, a1, b1 in (("chunking_strategy", "ast_semantic", "fixed_size"),
+                               ("prompt_strategy", "socratic", "zero_shot"),
+                               ("prompt_strategy", "cot_tracing", "socratic")):
+            for metric in ("P", "latency_seconds", "total_tokens"):
+                r = paired_effect(sub, factor, a1, b1, metric)
+                if r:
+                    r["provider"] = prov
+                    erow.append(r)
+    erow = pd.DataFrame(erow)
+    print(erow.to_string(index=False))
+    erow.to_csv("table_effects_by_provider.csv", index=False)
+
+    print("\n=== Backend contrasts (paired on query, chunker, prompt, repeat) ===")
+    crow = []
+    for x_, y_ in (("groq", "cerebras"), ("gemini", "groq"), ("gemini", "cerebras")):
+        if not {x_, y_} <= set(df["provider"]):
+            continue
+        for metric in ("P", "latency_seconds", "total_tokens"):
+            pv = df[df["provider"].isin([x_, y_])].pivot_table(
+                index=["query_id", "chunking_strategy", "prompt_strategy", "repeat"],
+                columns="provider", values=metric, aggfunc="mean")
+            d = (pv[x_] - pv[y_]).dropna()
+            lo, hi = boot_ci(d)
+            crow.append({"contrast": f"{x_} - {y_}", "metric": metric, "n_pairs": len(d),
+                         "mean_diff": d.mean(), "ci95_lo": lo, "ci95_hi": hi})
+    crow = pd.DataFrame(crow)
+    print(crow.round(3).to_string(index=False))
+    crow.to_csv("table_backend_contrasts.csv", index=False)
+
+    print("\n=== Latency by calendar day (UTC), raw values of all calls ===")
+    dd = df.copy()
+    dd["day_utc"] = pd.to_datetime(dd["timestamp_utc"]).dt.strftime("%Y-%m-%d")
+    lday = dd.groupby(["provider", "day_utc"]).agg(n=("latency_raw", "count"), mean=("latency_raw", "mean"),
+                                                   median=("latency_raw", "median"),
+                                                   tokens=("total_tokens", "mean")).reset_index()
+    print(lday.round(2).to_string(index=False))
+    lday.to_csv("table_latency_by_day.csv", index=False)
+
     print("\n=== ITEI sensitivity (weights of latency vs tokens; optional quality floor) ===")
     sens = sensitivity(df, a.lref, a.tref)
     print(sens.to_string(index=False))
     sens.to_csv("table_itei_sensitivity.csv", index=False)
 
-    print("\nSaved: table_all_configurations.csv, table_main_effects.csv, table_by_prompt.csv, table_itei_sensitivity.csv (and table_provider_contrast.csv for Groq vs Cerebras)")
+    print("\nSaved: table_all_configurations.csv, table_main_effects.csv, table_by_prompt.csv, table_itei_sensitivity.csv (table_provider_contrast.csv, table_by_provider.csv, table_by_provider_prompt.csv, table_effects_by_provider.csv, table_backend_contrasts.csv, table_latency_by_day.csv)")
     print("Reminder: report n per configuration and the CIs; do not claim differences whose "
           "CIs overlap zero.")
 
