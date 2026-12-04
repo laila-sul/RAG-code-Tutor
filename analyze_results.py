@@ -67,7 +67,7 @@ def add_E(df, alpha, lref, tref):
 def config_table(df, alpha, lref, tref):
     keys = ["provider", "model", "chunking_strategy", "prompt_strategy"]
     g = df.groupby(keys)
-    t = g.agg(n=("run_id", "count"),
+    t = g.agg(n=("run_id", "count"), n_runs=("n_runs", "sum"),
               P=("P", "mean"), P_no_P3=("P_no_P3", "mean"), P1=("P1_scaffolding", "mean"), P2=("P2_accuracy", "mean"),
               P3=("P3_student_success", "mean"),
               n_lat=("latency_seconds", "count"), L=("latency_seconds", "mean"), T=("total_tokens", "mean"),
@@ -116,6 +116,10 @@ def main():
     ap.add_argument("--allow-mock", action="store_true")
     ap.add_argument("--keep-truncated", action="store_true")
     ap.add_argument("--latency-cap", type=float, default=60.0)
+    ap.add_argument("--cell-level", action="store_true",
+                    help="average the 3 repeats of every (provider, query, chunker, prompt) cell first and "
+                         "bootstrap over cells. Repeats at temperature 0 are not independent, so this is the "
+                         "conservative unit of analysis used in the journal paper")
     ap.add_argument("--providers", nargs="+", default=None,
                     help="analyse only these tutor providers (e.g. groq cerebras); the chapter pools "
                          "Groq and Cerebras and reports Gemini separately")
@@ -149,13 +153,27 @@ def main():
     df["latency_raw"] = df["latency_seconds"]
     df.loc[lat_bad, "latency_seconds"] = np.nan
     df["P_no_P3"] = df[["P1_scaffolding", "P2_accuracy"]].mean(axis=1)
-    print(f"Rows: {n_all} total = {len(df)} tutor rows analysed + {len(control)} no-tutor control rows + "
-          f"{n_all - len(df) - len(control)} excluded (failed calls, truncated or missing P; "
+    df["n_runs"] = 1
+    df_runs = df.copy()
+    if a.cell_level:
+        cellk = ["provider", "query_id", "chunking_strategy", "prompt_strategy"]
+        numc = [c for c in ("P", "P1_scaffolding", "P2_accuracy", "P3_student_success", "P_no_P3", "latency_seconds",
+                            "latency_raw", "total_tokens", "input_tokens", "output_tokens", "reasoning_tokens",
+                            "target_intact", "context_chars", "format_ok", "intent_correct") if c in df.columns]
+        agg = {c: "mean" for c in numc}
+        agg.update({"model": "first", "retriever_mode": "first", "run_id": "min", "n_runs": "sum",
+                    "timestamp_utc": "min"})
+        df = df.groupby(cellk, as_index=False).agg(agg)
+        df["repeat"] = 0
+        print(f"CELL-LEVEL ANALYSIS: {len(df_runs)} runs averaged into {len(df)} cells "
+              "(provider x query x chunker x prompt); intervals bootstrap over cells.")
+    print(f"Rows: {n_all} total = {len(df_runs)} tutor rows analysed + {len(control)} no-tutor control rows + "
+          f"{n_all - len(df_runs) - len(control)} excluded (failed calls, truncated or missing P; "
           "failed calls are NOT averaged as zero-latency).")
     print(f"Retriever modes in data: {sorted(df['retriever_mode'].dropna().unique())}")
     print(f"Models: {sorted(df['model'].dropna().unique())}")
-    print(f"Intent-router accuracy: {df['intent_correct'].mean():.2%}")
-    print(f"CoT format compliance: {df.loc[df.prompt_strategy == 'cot_tracing', 'format_ok'].mean():.2%}\n")
+    print(f"Intent-router accuracy: {df_runs['intent_correct'].mean():.2%}")
+    print(f"CoT format compliance: {df_runs.loc[df_runs.prompt_strategy == 'cot_tracing', 'format_ok'].mean():.2%}\n")
 
     if len(control):
         c = control.groupby("query_id")["student_success"].agg(["mean", "count"]).round(3)
@@ -223,7 +241,7 @@ def main():
         lo, hi = boot_ci(grp["P"])
         cotg = grp[grp.prompt_strategy == "cot_tracing"]
         brow.append({"provider": prov, "n": len(grp), "P": grp["P"].mean(), "P_ci_lo": lo, "P_ci_hi": hi,
-                     "L_mean": grp["latency_seconds"].mean(), "L_median_raw": grp["latency_raw"].median(),
+                     "L_mean": grp["latency_seconds"].mean(), "L_median_raw": df_runs[df_runs.provider == prov]["latency_raw"].median(),
                      "T_mean": grp["total_tokens"].mean(), "reasoning_tokens_mean": grp["reasoning_tokens"].mean(),
                      "cot_tag_share": cotg["format_ok"].mean(), "cot_P1": cotg["P1_scaffolding"].mean()})
     bprov = pd.DataFrame(brow)
@@ -272,7 +290,7 @@ def main():
     crow.to_csv("table_backend_contrasts.csv", index=False)
 
     print("\n=== Latency by calendar day (UTC), raw values of all calls ===")
-    dd = df.copy()
+    dd = df_runs.copy()
     dd["day_utc"] = pd.to_datetime(dd["timestamp_utc"]).dt.strftime("%Y-%m-%d")
     lday = dd.groupby(["provider", "day_utc"]).agg(n=("latency_raw", "count"), mean=("latency_raw", "mean"),
                                                    median=("latency_raw", "median"),

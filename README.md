@@ -31,6 +31,8 @@ python run_experiment.py --list-models              # model IDs your keys can us
 python run_experiment.py --quick                    # small smoke test
 python run_experiment.py --repeats 3 --sleep 2 --simulator-model <model> --judge-model <model>
 python analyze_results.py experiment_results.csv
+# conservative unit of analysis (repeats averaged within each condition); used in the journal paper
+python analyze_results.py experiment_results_rejudged.csv --cell-level
 python validate_judge.py experiment_results.csv annotatorA.csv annotatorB.csv
 ```
 Use `--resume` to continue an interrupted run. `--mock` produces fake data to test the pipeline only;
