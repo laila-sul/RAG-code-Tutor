@@ -43,4 +43,4 @@ Use `--resume` to continue an interrupted run. `--mock` produces fake data to te
 `*_human_validation_sample.csv`, and the three `table_*.csv` files from the analysis.
 
 ## Citation
-Add the chapter reference here after publication.
+
