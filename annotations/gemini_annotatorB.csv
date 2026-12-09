@@ -1,0 +1,1089 @@
+run_id,query_id,prompt_strategy,student_visible_text,hidden_reasoning,student_output,human_scaffolding_0_1,human_accurate_0_1
+18,Q4_debug_loopinvariant_bubblesort,socratic,"To help trace where the loop stops short, let's look at a concrete example:
+
+1. Suppose `arr` has a length of `n = 4`. On the very first pass of the outer loop (`i = 0`), what exact sequence of numbers does `range(n - i - 2)` produce for `j`?
+
+2. For the largest value of `j` in that range, which two indices are compared and potentially swapped using `arr[j]` and `arr[j + 1]`?
+
+3. After that first complete pass (`i = 0`), what guarantee (or loop invariant) should hold about the largest element in the array, and did the inner loop reach far enough to ensure that?",,"```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):          # fixed inner loop bound
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+
+I changed the inner loop to `range(n - i - 1)` so it compares all adjacent pairs up to the unsorted portion.",1,1
+15,Q5_concept_search_complexity,cot_tracing,"<hint>
+The main efficiency difference comes down to how much of the search space is eliminated at each step:
+
+* **Linear Search** checks elements one by one, eliminating **1** element per step. Its time complexity is $O(N)$.
+* **Binary Search** checks the middle element, eliminating **half** the remaining elements per step. Its time complexity is $O(\log N)$.
+
+However, binary search has a strict requirement about the input array that linear search does not have.
+
+If you have an array of $N = 1024$ elements:
+1. Linear search takes up to 1024 comparisons in the worst case.
+2. Since binary search halves the list size with every step, how many comparisons at most would binary search need for 1024 elements?","Tracing comparison count for linear search vs binary search on an array of size N = 16:
+
+Linear Search Trace (Worst Case: target is at index 15 or missing):
+- Step 1: inspect index 0
+- Step 2: inspect index 1
+- ...
+- Step 16: inspect index 15
+Total comparisons = 16 (O(N))
+
+Binary Search Trace (Worst Case):
+- Initial range size = 16
+- Step 1: mid calculated, range cut in half -> remaining elements = 8
+- Step 2: mid calculated, range cut in half -> remaining elements = 4
+- Step 3: mid calculated, range cut in half -> remaining elements = 2
+- Step 4: mid calculated, range cut in half -> remaining elements = 1
+- Step 5: range size = 0 (target found or missing)
+Total comparisons = ~4 (O(log N))
+
+Trade-off consideration:
+- Binary search requires the list to be pre-sorted (`arr[mid] < target` logic depends on sorted order).
+- If unsorted, sorting first with `merge_sort` takes O(N log N) time, which makes linear search O(N) faster for a single search on an unsorted list.","Linear search runs in O(N) time, checking each element one by one, while binary search runs in O(log N) time, halving the search space each step. Use linear search for small or unsorted lists, and binary search when the list is sorted and you need faster look‑ups.",1,1
+50,Q5_concept_search_complexity,zero_shot,"Great question! Understanding when to use **Binary Search** versus **Linear Search** comes down to **time complexity** and the **state of your data**.
+
+Here is a practical breakdown of how they compare and when to choose each:
+
+---
+
+### 1. Time Complexity Comparison
+
+* **Binary Search (`binary_search`)**: 
+  * **Time Complexity:** $\mathcal{O}(\log n)$
+  * **How it works:** In each step, it divides the search space in half (as seen in `mid = (low + high) // 2`).
+  * **Practical Impact:** If you have 1,000,000 elements:
+    * Binary search takes **at most ~20 comparisons**.
+
+* **Linear Search (`linear_search_buggy`)**:
+  * **Time Complexity:** $\mathcal{O}(n)$
+  * **How it works:** It checks elements one by one from left to right.
+  * **Practical Impact:** If you have 1,000,000 elements:
+    * Linear search takes **up to 1,000,000 comparisons** in the worst case (or on average 500,000).
+
+---
+
+### 2. Prerequisites & Constraints
+
+| Feature | Binary Search | Linear Search |
+| :--- | :--- | :--- |
+| **Data Requirement** | Data **must be sorted** beforehand. | Works on **unsorted** or sorted data. |
+| **Data Access** | Requires **direct index access** ($\mathcal{O}(1)$ random access like Python lists/arrays). | Works on any sequence (lists, streams, linked lists, etc.). |
+
+---
+
+### 3. When to Choose Which?
+
+####  Choose **Binary Search** when:
+1. **The list is already sorted:** You get near-instant lookups even with massive datasets.
+2. **You do many lookups on an unsorted list:** If you plan to search a list thousands of times, it's worth paying the upfront cost to sort it once ($\mathcal{O}(n \log n)$) so all subsequent searches are lightning-fast ($\mathcal{O}(\log n)$).
+3. **The dataset is large:** As $n$ grows, $\mathcal{O}(\log n)$ drastically outperforms $\mathcal{O}(n)$.
+
+#### 💡 Choose **Linear Search** when:
+1. **The dataset is unsorted AND you only search a few times:** Sorting takes $\mathcal{O}(n \log n)$ time. If you only need to find an item once, a linear search ($\mathcal{O}(n)$) is faster overall than sorting first just to run binary search.
+2. **The dataset is small:** For arrays with just a handful of items (e.g., 10–20 elements), linear search is so fast that the overhead of computing middle indices in binary search doesn't offer a noticeable benefit.
+3. **Data is coming in as a stream / unsorted linked structure:** If you don't have direct index access (like `arr[mid]`), binary search isn't straightforward or efficient.
+
+---
+
+### A Quick Note on the Codebase Context
+
+In the provided snippet, notice that `linear_search_buggy` has a small bug in its range:
+```python
+for i in range(len(arr) - 1):  # ⚠️ Misses the last element at index len(arr) - 1
+```
+A correct linear search uses `range(len(arr))` so that every index, including the last one, is checked!",,"Binary search runs in O(log n) time but only works on a sorted list with random‑access, so I’d use it when the data is already sorted or I can afford to sort it once and perform many lookups. Linear search runs in O(n) time and works on any list, so I’d choose it for small or unsorted data or when I only need a single quick lookup without the cost of sorting.",0,1
+77,Q2_callstack_mergesort,socratic,"Tracking recursive calls step-by-step can feel overwhelming at first, but breaking it down into smaller steps makes it much easier to follow!
+
+1. On the very first call with `arr = [5, 3, 8, 1]`, what exact sub-list is passed to `merge_sort` to assign to the variable `left`?
+2. When that recursive call for `left` begins, does the computer pause and completely finish evaluating `left` before it ever reaches the line for `right`?
+3. As you trace down that `left` branch, what value gets returned as soon as `merge_sort` receives a sub-list with only 1 element (hitting the base case)?",,"**Recursion tree**
+
+| Call | `arr` | `mid` | `left` | `right` |
+|------|-------|-------|--------|---------|
+| 0 | `[5, 3, 8, 1]` | 2 | `[5, 3]` | `[8, 1]` |
+| 1‑L | `[5, 3]` | 1 | `[5]` | `[3]` |
+| 1‑R | `[8, 1]` | 1 | `[8]` | `[1]` |
+| 2‑L | `[5]` | – | – | – |
+| 2‑R | `[3]` | – | – | – |
+| 2‑L | `[8]` | – | – | – |
+| 2‑R | `[1]` | – | – | – |
+
+**Merging steps**
+
+1. Merge `[5]` and `[3]` → `[3, 5]`
+2. Merge `[8]` and `[1]` → `[1, 8]`
+3. Merge `[3, 5]` and `[1, 8]` → `[1, 3, 5, 8]`
+
+**Final sorted list:** `[1, 3, 5, 8]`",1,1
+11,Q3_debug_offbyone_linearsearch,socratic,"1. If you pass a list with 4 elements (which has valid indices `0`, `1`, `2`, `3`) into `linear_search_buggy`, what integer value does `len(arr) - 1` evaluate to?
+
+2. What exact sequence of numbers does Python's `range()` function generate when you pass it that value (i.e., `range(3)`)?
+
+3. How does the maximum index generated by your `for` loop compare to the index of the last element in the array?",,"```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to iterate over `range(len(arr))` so it includes the last index.",1,1
+38,Q4_debug_loopinvariant_bubblesort,cot_tracing,"Let's trace the inner loop's behavior on the first pass (`i = 0`) using a small example array of length `n = 4`.
+
+In Python, `range(stop)` generates numbers up to `stop - 1`. 
+
+With `n = 4` and `i = 0`, what is the exact stop argument in `range(n - i - 2)`, what indices will `j` actually take, and what is the maximum index pair `(j, j + 1)` that gets compared?","Tracing `bubble_sort_buggy` with a concrete array:
+Let `arr = [3, 2, 1]` of length `n = 3`.
+
+Code:
+```python
+n = len(arr)  # n = 3
+for i in range(n - 1):  # range(2) -> i = 0, 1
+    for j in range(n - i - 2):  # inner loop
+        if arr[j] > arr[j + 1]:
+            arr[j], arr[j + 1] = arr[j + 1], arr[j]
+```
+
+Trace:
+`i = 0`:
+- Inner loop limit: `range(3 - 0 - 2)` = `range(1)`
+- Values of `j`: `0`
+- `j = 0`: compares `arr[0]` and `arr[1]`.
+  - `3 > 2` -> swap. Array becomes `[2, 3, 1]`.
+- Inner loop terminates (no `j = 1` iteration).
+- `arr[1]` (3) and `arr[2]` (1) are never compared during this pass.
+
+`i = 1`:
+- Inner loop limit: `range(3 - 1 - 2)` = `range(0)`
+- Loop does not execute.
+
+Final result returned: `[2, 3, 1]` (unsorted!).
+
+Root cause: `range(stop)` stops *before* `stop`. So `range(n - i - 2)` stops at `n - i - 3`.
+When `j = n - i - 3`, `j + 1 = n - i - 2`, which fails to reach the upper end of the unsorted segment (index `n - 1`).","```python
+def bubble_sort_buggy(arr):
+    """"""Bubble sort. Sorts the list in place and returns it.""""""
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):   # fixed bound
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+```
+I changed the inner loop bound to `n - i - 1` so every adjacent pair is compared.",1,1
+51,Q6_concept_stack_lifo,socratic,"To help you see how LIFO works here, let's look at what Python's built-in list methods are doing under the hood:
+
+1. When `push(item)` calls `self._items.append(item)`, at which position in the `_items` list is the new element placed?
+2. When `pop()` calls `self._items.pop()` without an index, which position in the `_items` list gets removed and returned?
+3. If you push elements `'A'`, then `'B'`, then `'C'` in that order, what does the list look like, and which element will `pop()` remove first?",,"After `push(1)`, `push(2)`, `push(3)` the internal list is `[1, 2, 3]`.  
+Calling `pop()` removes and returns the last element of that list, which is `3`.  
+This happens because `append` always adds to the end, and `list.pop()` without an index removes from the end, so the most recently pushed item is the first one popped—LIFO behavior.",1,1
+63,Q6_concept_stack_lifo,cot_tracing,"In the `Stack` class, `push` uses `self._items.append(item)`, which adds new elements to the **end** of the underlying list. 
+
+Look at the `pop()` method in the `Stack` class: it calls `self._items.pop()`. In Python, from which end of the list does `list.pop()` (when called with no arguments) remove elements, and how does that relate to the item that was added most recently?","State trace of Stack operations:
+Initial state: self._items = []
+
+Operation 1: push('A')
+- self._items.append('A')
+- Array state: ['A']
+- End of list (top of stack): 'A'
+
+Operation 2: push('B')
+- self._items.append('B')
+- Array state: ['A', 'B']
+- End of list (top of stack): 'B'
+
+Operation 3: pop()
+- self._items.pop() removes and returns the element at index -1 (the end of the list).
+- Returned value: 'B'
+- Array state after pop: ['A']
+
+Observation:
+'B' was the last item pushed onto the stack, and it was the first item popped out. The end of the list acts as the top of the stack.","After `push(1)`, `push(2)`, and `push(3)` the internal list is `[1, 2, 3]`.  
+Calling `pop()` removes and returns the element at the end of that list, so it returns `3`.  
+This happens because `list.pop()` without an index removes the last item, which is exactly the most recently pushed item, enforcing the LIFO (last‑in, first‑out) order.",1,1
+67,Q3_debug_offbyone_linearsearch,cot_tracing,"Take a look at how Python's `range()` function behaves with its upper limit.
+
+Suppose you have a list of length 3 (indices `0`, `1`, and `2`). In your code, the loop uses `range(len(arr) - 1)`. 
+
+If `len(arr)` is `3`, what exact sequence of numbers does `range(3 - 1)`—which is `range(2)`—generate for the loop index `i`?",,"```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # include the last index
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks the last element.",1,1
+29,Q1_callstack_factorial,socratic,"To help trace how the values compute on the way back up, let's step through the stack frames together:
+
+1. When the calls push down to the base case, what specific value does `factorial(1)` return?
+
+2. When `factorial(1)` completes and returns its result to `factorial(2)`, what paused expression inside `factorial(2)` is finally able to finish executing?
+
+3. How does the returned result of `factorial(2)` get used by the paused frame of `factorial(3)`?
+
+4. Following this unwinding pattern all the way up, what is the very last multiplication evaluated inside the top frame where `n = 5`?",,"When the recursion unwinds, each call gets the result from the one below it and multiplies it by its own `n`:
+
+1. `factorial(1)` hits the base case and returns **1**.  
+2. `factorial(2)` receives that 1 and evaluates `2 * 1`, returning **2**.  
+3. `factorial(3)` receives 2 and evaluates `3 * 2`, returning **6**.  
+4. `factorial(4)` receives 6 and evaluates `4 * 6`, returning **24**.  
+5. Finally, `factorial(5)` receives 24 and evaluates `5 * 24`, returning **120**.
+
+So the call stack returns 1 → 2 → 6 → 24 → 120, and `factorial(5)` equals **120**.",1,1
+94,Q1_callstack_factorial,cot_tracing,"Think of each recursive call as waiting on a paused line of code: `return n * [result of factorial(n - 1)]`.
+
+When we reach the very bottom, `factorial(1)` returns `1`. 
+Now we go back up to `factorial(2)` which was paused at `2 * factorial(1)`. Substituting `1` for `factorial(1)` gives `2 * 1 = 2`, so `factorial(2)` returns `2`.
+
+Now we move up to the waiting `factorial(3)` call. What multiplication expression does `factorial(3)` perform when it receives the value `2` from `factorial(2)`?","Tracing `factorial(5)` step-by-step:
+
+1. Call Phase (Stack pushes):
+   - factorial(5) calls 5 * factorial(4)  [Stack top: factorial(5)]
+   - factorial(4) calls 4 * factorial(3)  [Stack top: factorial(4)]
+   - factorial(3) calls 3 * factorial(2)  [Stack top: factorial(3)]
+   - factorial(2) calls 2 * factorial(1)  [Stack top: factorial(2)]
+   - factorial(1) hits base case n <= 1, returns 1 [Stack top: factorial(1)]
+
+2. Return Phase (Stack pops & calculations):
+   - Step 1: factorial(1) returns 1 back to factorial(2).
+   - Step 2: factorial(2) evaluates `2 * 1`, producing 2, and returns 2 back to factorial(3).
+   - Step 3: factorial(3) evaluates `3 * 2`, producing 6, and returns 6 back to factorial(4).
+   - Step 4: factorial(4) evaluates `4 * 6`, producing 24, and returns 24 back to factorial(5).
+   - Step 5: factorial(5) evaluates `5 * 24`, producing 120, and returns 120.","When the recursion unwinds:
+
+- `factorial(1)` returns **1**.  
+- `factorial(2)` receives that 1 and computes `2 * 1 = 2`, so it returns **2**.  
+- `factorial(3)` receives 2 and computes `3 * 2 = 6`, so it returns **6**.  
+- `factorial(4)` receives 6 and computes `4 * 6 = 24`, so it returns **24**.  
+- `factorial(5)` receives 24 and computes `5 * 24 = 120`, so it returns **120**.
+
+Thus the final result of `factorial(5)` is **120**.",1,1
+81,Q6_concept_stack_lifo,cot_tracing,"In Python, `append()` adds a new item to the end of the underlying `_items` list, while calling `pop()` with no arguments removes and returns the item from that exact same end of the list.
+
+To see this in action: if you execute `push('red')` and then `push('blue')`, what item is currently sitting at the end of the `_items` list and will be returned if you call `pop()` next?","Tracing state of `Stack._items` across a sequence of `push` and `pop` operations to demonstrate LIFO (Last-In, First-Out) behavior:
+
+Initial state:
+  `stack = Stack()`
+  `self._items` = `[]`
+
+Step 1: Call `stack.push(10)`
+  `self._items.append(10)`
+  State: `self._items` = `[10]`
+  Index added: 0 (end of list)
+
+Step 2: Call `stack.push(20)`
+  `self._items.append(20)`
+  State: `self._items` = `[10, 20]`
+  Index added: 1 (end of list)
+
+Step 3: Call `stack.push(30)`
+  `self._items.append(30)`
+  State: `self._items` = `[10, 20, 30]`
+  Index added: 2 (end of list)
+
+Step 4: Call `stack.pop()`
+  `self._items.pop()` takes the last element (index -1)
+  Returned element: `30`
+  State: `self._items` = `[10, 20]`
+
+Analysis:
+- `push` appends elements to the *end* of the underlying list `_items`.
+- `pop` removes and returns the element from the *end* of `_items`.
+- Since elements are both added and removed at the exact same side (the end of the list), the element that was added most recently (""Last In"") is the one removed (""First Out"").","After `push(1)`, `push(2)`, `push(3)` the `_items` list is `[1, 2, 3]`.  
+Calling `pop()` removes and returns the last element, so it returns **3**.  
+This happens because `push` appends to the end of the list and `pop()` (with no index) removes from that same end, giving a last‑in, first‑out behavior.",1,1
+37,Q3_debug_offbyone_linearsearch,socratic,"1. If you pass a list with 3 elements (like `[""a"", ""b"", ""c""]`), what is `len(arr)`?
+
+2. Given that length, what exact sequence of numbers does `range(len(arr) - 1)` generate for the loop index `i`?
+
+3. What is the index of the last element in that list, and how does Python's `range()` function handle its upper bound?",,"```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # include the last index
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks the last element as well.",1,1
+60,Q5_concept_search_complexity,zero_shot,"Here is a breakdown of the differences in **time complexity**, **practical performance**, and **when to use each search algorithm**.
+
+---
+
+### 1. Time Complexity Comparison
+
+| Algorithm | Best Case | Average Case | Worst Case | Space Complexity | Requirement |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Linear Search** | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ | Works on any list |
+| **Binary Search** | $O(1)$ | $O(\log n)$ | $O(\log n)$ | $O(1)$ | **Requires a sorted list** |
+
+#### Why $O(\log n)$ vs $O(n)$ matters in practice:
+* **Linear Search ($O(n)$):** Checks elements one by one from start to end. If your array has 1,000,000 elements, it might take **up to 1,000,000 comparisons** to find the target (or realize it isn't there).
+* **Binary Search ($O(\log n)$):** Halves the search space in every step. For 1,000,000 elements, it takes a **maximum of 20 comparisons** ($\log_2(1,000,000) \approx 20$).
+
+---
+
+### 2. When to Choose Which?
+
+#### Choose **Binary Search** when:
+1. **The data is already sorted:** If your dataset comes pre-sorted (or is kept sorted in memory), binary search is almost always the better choice due to its speed.
+2. **You perform many searches on the same dataset:** Even if the list is initially unsorted, sorting it once takes $O(n \log n)$. If you plan to search it hundreds or thousands of times, sorting it first and using binary search repeatedly will save a huge amount of time overall.
+3. **The dataset is large:** For large datasets (e.g., database indexing, large lookup tables), binary search offers massive performance gains.
+
+#### Choose **Linear Search** when:
+1. **The data is unsorted and you only search once (or rarely):** Sorting an unsorted array takes $O(n \log n)$. If you only need to search for an item once, performing a linear search ($O(n)$) is faster than sorting first and then using binary search.
+2. **The dataset is very small:** For small lists (e.g., 10–20 elements), the performance difference is negligible, and linear search is simpler to implement and read.
+3. **Data structure lacks random access:** Linear search works on data structures where you cannot jump directly to an index by position (e.g., linked lists or streams of data).
+
+---
+
+### Quick Code Context Note
+In the provided codebase:
+* `binary_search(arr, target)` works correctly on sorted input by adjusting `low` and `high` around `mid`.
+* Note that `linear_search_buggy` has an off-by-one bug (`range(len(arr) - 1)` misses the very last element of the list). A correct linear search iterates through `range(len(arr))` or simply `for element in arr:`.",,"Linear search runs in \(O(n)\) time, whereas binary search runs in \(O(\log n)\) time but only works on sorted data. Use linear search for small, unsorted lists or when you search only once, and use binary search when the list is sorted and you’ll perform many or large‑scale lookups.",0,1
+69,Q3_debug_offbyone_linearsearch,socratic,"To help locate the issue, let's trace through a concrete example together:
+
+1. If you pass a list with 3 elements, such as `arr = [10, 20, 30]`, what is `len(arr)` and at which index is the last element (`30`) stored?
+2. In line 3, `for i in range(len(arr) - 1):`, what exact sequence of numbers will `i` take during the loop when `len(arr)` is 3?
+3. Recalling how Python's `range(stop)` handles its boundary, does `i` ever reach the index of that last element?",,"```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # iterate over all indices
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks the last element.",1,1
+31,Q1_callstack_factorial,zero_shot,"It's completely normal to get confused during the unwinding phase of recursion! 
+
+The key to understanding how the multiplication happens is to realize that **a function call pauses at `return n * factorial(n - 1)` until `factorial(n - 1)` finishes and hands back an actual number.**
+
+Let's break down `factorial(5)` step-by-step in two phases: **Winding (Going Down)** and **Unwinding (Returning Up)**.
+
+---
+
+### Phase 1: Going Down (Building the Call Stack)
+
+As each function calls the next, Python creates a frame on the call stack and pauses execution while waiting for the recursive call to complete:
+
+1. **`factorial(5)`** gets called:
+   * Is `5 <= 1`? No.
+   * Reaches `return 5 * factorial(4)`
+   * *Pauses*: Cannot multiply until `factorial(4)` returns a result.
+
+2. **`factorial(4)`** gets called:
+   * Is `4 <= 1`? No.
+   * Reaches `return 4 * factorial(3)`
+   * *Pauses*: Waiting on `factorial(3)`.
+
+3. **`factorial(3)`** gets called:
+   * Is `3 <= 1`? No.
+   * Reaches `return 3 * factorial(2)`
+   * *Pauses*: Waiting on `factorial(2)`.
+
+4. **`factorial(2)`** gets called:
+   * Is `2 <= 1`? No.
+   * Reaches `return 2 * factorial(1)`
+   * *Pauses*: Waiting on `factorial(1)`.
+
+5. **`factorial(1)`** gets called:
+   * Is `1 <= 1`? **Yes! (Base Case reached)**
+   * Immediately returns **`1`**. No further recursive calls are made.
+
+---
+
+### Phase 2: Returning Up (Unwinding and Multiplying)
+
+Now that we hit the base case, the frames on the call stack pop off one by one, replacing the function calls with their concrete returned numbers.
+
+```text
+[Stack Frame]      [Paused Operation]        [Receives Value]    [Performs Multiplication]   [Returns Up]
+---------------------------------------------------------------------------------------------------------
+factorial(1)  ---> Base Case                 --->                Returns 1                ---> 1
+factorial(2)  ---> return 2 * factorial(1)   ---> receives 1     Evaluates 2 * 1           ---> 2
+factorial(3)  ---> return 3 * factorial(2)   ---> receives 2     Evaluates 3 * 2           ---> 6
+factorial(4)  ---> return 4 * factorial(3)   ---> receives 6     Evaluates 4 * 6           ---> 24
+factorial(5)  ---> return 5 * factorial(4)   ---> receives 24    Evaluates 5 * 24          ---> 120
+```
+
+#### Detailed Breakdown of Unwinding:
+
+1. **`factorial(1)`** returns `1` to **`factorial(2)`**.
+   * `factorial(2)` resumes its paused expression: `return 2 * 1`
+   * Performs multiplication: `2 * 1 = 2`
+   * Returns **`2`** to **`factorial(3)`**.
+
+2. **`factorial(3)`** receives `2`:
+   * `factorial(3)` resumes its paused expression: `return 3 * 2`
+   * Performs multiplication: `3 * 2 = 6`
+   * Returns **`6`** to **`factorial(4)`**.
+
+3. **`factorial(4)`** receives `6`:
+   * `factorial(4)` resumes its paused expression: `return 4 * 6`
+   * Performs multiplication: `4 * 6 = 24`
+   * Returns **`24`** to **`factorial(5)`**.
+
+4. **`factorial(5)`** receives `24`:
+   * `factorial(5)` resumes its paused expression: `return 5 * 24`
+   * Performs multiplication: `5 * 24 = 120`
+   * Returns **`120`** to the original caller.
+
+---
+
+### Summary Mental Model
+
+Think of each frame on the stack as holding an unfinished math problem:
+
+* Stack level 5: `5 * (__)`
+* Stack level 4: `4 * (__)`
+* Stack level 3: `3 * (__)`
+* Stack level 2: `2 * (__)`
+* Stack level 1: `1`  <-- *The blank in level 1 is finally filled!*
+
+As you move back up, you fill in the blank `(__)` from the bottom up:
+* `2 * (1)` = `2`
+* `3 * (2)` = `6`
+* `4 * (6)` = `24`
+* `5 * (24)` = `120`",,"**Return values while unwinding:**
+
+- `factorial(1)` → returns **1**  
+- `factorial(2)` → receives 1 → returns **2**  
+- `factorial(3)` → receives 2 → returns **6**  
+- `factorial(4)` → receives 6 → returns **24**  
+- `factorial(5)` → receives 24 → returns **120**
+
+**Final result of `factorial(5)` is 120.**",0,1
+76,Q3_debug_offbyone_linearsearch,zero_shot,"The issue happens because of how `range()` is being used in the loop header:
+
+```python
+for i in range(len(arr) - 1):
+```
+
+### Why it misses the last element:
+1. In Python, `range(stop)` generates numbers from `0` up to, **but not including**, `stop`.
+2. The last element in a list `arr` is at index `len(arr) - 1`.
+3. Because you passed `len(arr) - 1` as the stopping point to `range()`, the loop stops iterating at index `len(arr) - 2`. As a result, the last item at `len(arr) - 1` is completely skipped.
+
+---
+
+### How to fix it:
+Change `range(len(arr) - 1)` to `range(len(arr))` so that the loop includes the final index (`len(arr) - 1`):
+
+```python
+def linear_search_fixed(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+Alternatively, you can make the code more idiomatic in Python using `enumerate()`:
+
+```python
+def linear_search_fixed(arr, target):
+    for i, item in enumerate(arr):
+        if item == target:
+            return i
+    return -1
+```",,"```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to iterate over `range(len(arr))` so the last element is checked.",0,1
+105,Q6_concept_stack_lifo,cot_tracing,"In Python's list implementation used by the `Stack` class:
+
+* `push(item)` uses `self._items.append(item)`, which places new elements at the **end** (the top) of the list.
+* `pop()` uses `self._items.pop()`, which removes and returns the element at the **end** (the top) of the list.
+
+Because both operations work at the exact same end of the list, the element added most recently is the first one to be removed.
+
+To test your understanding: if you execute `push('X')`, followed by `push('Y')`, and then call `pop()`, which element (`'X'` or `'Y'`) will `pop()` return?","Tracing internal state of `Stack` during a sequence of operations:
+
+1. Initialization:
+   - Call: `s = Stack()`
+   - State: `s._items = []`
+
+2. Operation 1: `s.push(10)`
+   - Method executed: `self._items.append(10)`
+   - State: `s._items = [10]` (10 is at index 0)
+
+3. Operation 2: `s.push(20)`
+   - Method executed: `self._items.append(20)`
+   - State: `s._items = [10, 20]` (20 is at index 1, the end of the list)
+
+4. Operation 3: `s.pop()`
+   - Method executed: `self._items.pop()`
+   - Behavior: Python's `list.pop()` removes and returns the item at index -1 (the rightmost/last element).
+   - Value returned: `20` (which was the LAST item pushed in)
+   - State: `s._items = [10]`
+
+5. Operation 4: `s.pop()`
+   - Method executed: `self._items.pop()`
+   - Value returned: `10`
+   - State: `s._items = []`
+
+Conclusion on LIFO mechanism:
+- `push` appends to the end of `self._items`.
+- `pop` (with no arguments) removes from the end of `self._items`.
+- Because the end of the list acts as the ""top"" of the stack, the most recently added element is always the first one removed.","After `push(1)`, `push(2)`, `push(3)`, the stack’s internal list is `[1, 2, 3]` – the last element (`3`) is at the top.  
+Calling `pop()` removes and returns the element at the end of the list, so it returns `3`.  
+This happens because `push` always appends to the end and `pop` always removes from the end, making the most recently added item the first one to come out (LIFO).",1,1
+49,Q3_debug_offbyone_linearsearch,cot_tracing,"Take a close look at how Python's `range()` function handles its upper limit.
+
+Suppose you have a list with 3 elements, so `len(arr)` is 3, and the last element is at index `2`. 
+
+In your code, the loop is written as `for i in range(len(arr) - 1):`. When `len(arr)` is 3, what exact sequence of numbers does `range(3 - 1)` generate?","Tracing `linear_search_buggy` with a concrete example:
+
+Suppose `arr = ['a', 'b', 'c']` and `target = 'c'`.
+- `len(arr) = 3`
+- Index of last element `'c'` is `2`.
+
+Loop expression: `range(len(arr) - 1)`
+- `len(arr) - 1` evaluates to `3 - 1 = 2`.
+- `range(2)` generates indices: `0`, `1`.
+
+Step-by-step trace:
+1. `i = 0`: checks `arr[0]` (`'a'`), not target.
+2. `i = 1`: checks `arr[1]` (`'b'`), not target.
+3. Loop terminates because `range(2)` does not include `2`.
+4. Returns `-1` without checking `arr[2]` (`'c'`).
+
+The root cause is the stop argument in `range(len(arr) - 1)`.","```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # include the last index
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+I changed the loop to `range(len(arr))` so it checks every element, including the last one.",1,1
+24,Q3_debug_offbyone_linearsearch,zero_shot,"This happens because of how Python's `range()` function works in your loop condition:
+
+```python
+for i in range(len(arr) - 1):
+```
+
+### The Cause
+In Python, `range(n)` generates numbers from `0` up to **`n - 1`** (the stop value is non-inclusive). 
+
+Because your code uses `range(len(arr) - 1)`:
+* It stops generating indices at `(len(arr) - 1) - 1`, which is **`len(arr) - 2`**.
+* The index of the very last element in a list is **`len(arr) - 1`**.
+
+As a result, the loop ends one iteration too early and never checks the final element at index `len(arr) - 1`.
+
+---
+
+### The Fix
+To fix this, change `range(len(arr) - 1)` to `range(len(arr))`:
+
+```python
+def linear_search_fixed(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):  # Now iterates through all valid indices from 0 to len(arr) - 1
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+Alternatively, you can make the code more idiomatic in Python using `enumerate()`:
+
+```python
+def linear_search_fixed(arr, target):
+    for i, item in enumerate(arr):
+        if item == target:
+            return i
+    return -1
+```",,"```python
+def linear_search_buggy(arr, target):
+    """"""Linear search over a list. Returns the index of target or -1.""""""
+    for i in range(len(arr)):          # iterate over all indices
+        if arr[i] == target:
+            return i
+    return -1
+```
+I changed the loop to `range(len(arr))` so it checks the last element.",0,1
+59,Q2_callstack_mergesort,cot_tracing,"A helpful trick for recursive functions like `merge_sort` is that Python **always fully completes the left branch** before moving to the right branch.
+
+Let's break down the start of `merge_sort([5, 3, 8, 1])`:
+
+1. Top call: `merge_sort([5, 3, 8, 1])` splits into `left = merge_sort([5, 3])` and pending `right = merge_sort([8, 1])`.
+2. Python immediately enters `merge_sort([5, 3])`.
+3. `merge_sort([5, 3])` splits into `left = merge_sort([5])` and pending `right = merge_sort([3])`.
+4. Python enters `merge_sort([5])`, hits the base case, and returns `[5]`.
+
+Now, we return to step 3 where `left` has just evaluated to `[5]`. 
+
+What value does the pending `right = merge_sort([3])` call return to this level?","Tracing `merge_sort([5, 3, 8, 1])`:
+
+1. `merge_sort([5, 3, 8, 1])`
+   - `len` is 4 (> 1)
+   - `mid` = 2
+   - `left` call: `merge_sort([5, 3])`
+
+2. `merge_sort([5, 3])` [Left side of initial array]
+   - `len` is 2 (> 1)
+   - `mid` = 1
+   - `left` call: `merge_sort([5])`
+
+3. `merge_sort([5])` [Left side of `[5, 3]`]
+   - `len` is 1 (<= 1) -> Base case hit!
+   - Returns `[5]`
+
+4. Now back in `merge_sort([5, 3])`:
+   - `left` received `[5]`
+   - `right` call: `merge_sort([3])`
+
+5. `merge_sort([3])` [Right side of `[5, 3]`]
+   - `len` is 1 (<= 1) -> Base case hit!
+   - Returns `[3]`
+
+6. Back in `merge_sort([5, 3])`:
+   - `left` is `[5]`, `right` is `[3]`
+   - Calls `_merge([5], [3])` -> Returns `[3, 5]`
+
+7. Now back in top level `merge_sort([5, 3, 8, 1])`:
+   - `left` received `[3, 5]`
+   - Now it makes the `right` call: `merge_sort([8, 1])`
+
+8. `merge_sort([8, 1])`
+   - `len` is 2, `mid` = 1
+   - `left` call: `merge_sort([8])` -> Returns `[8]`
+   - `right` call: `merge_sort([1])` -> Returns `[1]`
+   - `_merge([8], [1])` -> Returns `[1, 8]`
+
+9. Top level `merge_sort([5, 3, 8, 1])`:
+   - `left` is `[3, 5]`
+   - `right` is `[1, 8]`
+   - `_merge([3, 5], [1, 8])` -> Returns `[1, 3, 5, 8]`","**Answer to the tutor’s question**
+
+The pending call `right = merge_sort([3])` returns the list `[3]` to the level where `merge_sort([5, 3])` is being processed.
+
+---
+
+### Recursion tree – left & right sub‑lists at each level
+
+| Level | Function call | `arr` | `left` sub‑list | `right` sub‑list |
+|-------|---------------|-------|-----------------|------------------|
+| 0 | `merge_sort([5, 3, 8, 1])` | `[5,3,8,1]` | `[5, 3]` | `[8, 1]` |
+| 1 (left) | `merge_sort([5, 3])` | `[5,3]` | `[5]` | `[3]` |
+| 1 (right) | `merge_sort([8, 1])` | `[8,1]` | `[8]` | `[1]` |
+| 2 (base) | `merge_sort([5])` | `[5]` | – | – |
+| 2 (base) | `merge_sort([3])` | `[3]` | – | – |
+| 2 (base) | `merge_sort([8])` | `[8]` | – | – |
+| 2 (base) | `merge_sort([1])` | `[1]` | – | – |
+
+---
+
+### Merging steps
+
+1. Merge `[5]` and `[3]` → **`[3, 5]`**  
+2. Merge `[8]` and `[1]` → **`[1, 8]`**  
+3. Merge `[3, 5]` and `[1, 8]` → **`[1, 3, 5, 8]`**
+
+---
+
+**Final merged list:** `[1, 3, 5, 8]`",1,1
+3,Q1_callstack_factorial,cot_tracing,"<reasoning>
+Tracing `factorial(5)` step-by-step:
+
+Downwards (Call Stack Build-up):
+- Step 1: `factorial(5)` called -> paused at `5 * factorial(4)`
+- Step 2: `factorial(4)` called -> paused at `4 * factorial(3)`
+- Step 3: `factorial(3)` called -> paused at `3 * factorial(2)`
+- Step 4: `factorial(2)` called -> paused at `2 * factorial(1)`
+- Step 5: `factorial(1)` called -> base case met (`1 <= 1`), returns 1
+
+Upwards (Stack Unwinding & Calculations):
+- `factorial(1)` returns 1 to `factorial(2)`
+  - `factorial(2)` resumes: computes `2 * 1` = 2, returns 2 to `factorial(3)`
+- `factorial(3)` resumes: computes `3 * 2` = 6, returns 6 to `factorial(4)`
+- `factorial(4)` resumes: computes `4 * 6` = 24, returns 24 to `factorial(5)`
+- `factorial(5)` resumes: computes `5 * 24` = 120, returns 120
+
+Student's point of confusion: how multiplication happens on return.
+Plan for student hint:
+1. Explain that each function frame holds its own local variable `n` while waiting.
+2. Walk through the bottom-most return: `factorial(1)` returns `1` to `factorial(2)`, so `factorial(2)` evaluates `2 * 1 = 2` and returns `2`.
+3. Ask the student to calculate what happens when `factorial(2)` returns its value of `2` up to `factorial(3)`.
+<hint>
+When a recursive call is made, the program doesn't perform the multiplication right away—it pauses that frame on the line `return n * factorial(n - 1)` until `factorial(n - 1)` returns a concrete number.
+
+Think of each stack frame holding onto its own value of `n`:
+1. `factorial(1)` reaches the base case and returns `1`.
+2. That `1` goes back into the paused frame for `factorial(2)`, which was waiting to do `2 * factorial(1)`. It calculates `2 * 1 = 2` and returns `2`.
+
+Now `factorial(2)` has finished and handed the result `2` back up to the `factorial(3)` frame. 
+
+Since `factorial(3)` had `n = 3`, what multiplication does `factorial(3)` perform next, and what value does it return to `factorial(4)`?",,"When the recursion unwinds:
+
+- `factorial(1)` returns **1**.  
+- `factorial(2)` receives that 1, computes `2 * 1 = 2`, and returns **2**.  
+- `factorial(3)` receives 2, computes `3 * 2 = 6`, and returns **6**.  
+- `factorial(4)` receives 6, computes `4 * 6 = 24`, and returns **24**.  
+- `factorial(5)` receives 24, computes `5 * 24 = 120`, and returns **120**.  
+
+So the final result of `factorial(5)` is **120**.",1,1
+101,Q2_callstack_mergesort,zero_shot,"It is very common to get lost when tracing recursion by hand! The key concept to remember is that Python evaluates expressions **depth-first** (left-to-right). 
+
+This means `merge_sort(arr[:mid])` (the `left` sub-list) will completely finish running—including all of its own recursive calls—before Python even starts executing `merge_sort(arr[mid:])` (the `right` sub-list).
+
+Here is a step-by-step trace of `merge_sort([5, 3, 8, 1])`.
+
+---
+
+### Step-by-Step Call Trace
+
+#### 1. Top Level: `merge_sort([5, 3, 8, 1])`
+* `mid = 4 // 2 = 2`
+* It pauses to compute **`left = merge_sort([5, 3])`** first.
+
+---
+
+#### 2. Resolving the Left Branch: `merge_sort([5, 3])`
+* `mid = 2 // 2 = 1`
+* Pauses to compute **`left = merge_sort([5])`**:
+  * `len([5]) <= 1` → Base case hit! Returns `[5]`.
+* Now computes **`right = merge_sort([3])`**:
+  * `len([3]) <= 1` → Base case hit! Returns `[3]`.
+* Now calls `_merge(left=[5], right=[3])`:
+  * `_merge([5], [3])` compares `5` and `3`, returning **`[3, 5]`**.
+
+> **Result so far:** `merge_sort([5, 3])` returns `[3, 5]`. This becomes the **`left`** list for the top-level call!
+
+---
+
+#### 3. Resolving the Right Branch: `merge_sort([8, 1])`
+Now that `left` is done for the top level, Python moves to **`right = merge_sort([8, 1])`**.
+
+* `mid = 2 // 2 = 1`
+* Pauses to compute **`left = merge_sort([8])`**:
+  * `len([8]) <= 1` → Base case hit! Returns `[8]`.
+* Now computes **`right = merge_sort([1])`**:
+  * `len([1]) <= 1` → Base case hit! Returns `[1]`.
+* Now calls `_merge(left=[8], right=[1])`:
+  * `_merge([8], [1])` compares `8` and `1`, returning **`[1, 8]`**.
+
+> **Result so far:** `merge_sort([8, 1])` returns `[1, 8]`. This becomes the **`right`** list for the top-level call!
+
+---
+
+#### 4. The Final Merge (Top Level)
+Now the top-level call has both variables ready:
+* `left` = `[3, 5]`
+* `right` = `[1, 8]`
+
+It calls `_merge([3, 5], [1, 8])`:
+1. Compare `3` and `1` → append `1` to result (`result = [1]`)
+2. Compare `3` and `8` → append `3` to result (`result = [1, 3]`)
+3. Compare `5` and `8` → append `5` to result (`result = [1, 3, 5]`)
+4. Loop ends (left list is empty). `result.extend(right[1:])` appends remaining `8`.
+
+**Final Returned Value:** `[1, 3, 5, 8]`
+
+---
+
+### Visual Tree Summary
+
+If you visualize it as a tree, think of it as going down the left edge completely, coming back up to merge, and then going down the right edge:
+
+```text
+               merge_sort([5, 3, 8, 1])
+               /                      \
+      merge_sort([5, 3])          merge_sort([8, 1])
+       /             \             /             \
+merge_sort([5]) merge_sort([3]) merge_sort([8]) merge_sort([1])
+    |               |               |               |
+   [5]             [3]             [8]             [1]
+       \             /             \             /
+      _merge([5], [3])            _merge([8], [1])
+            |                           |
+         [3, 5]                      [1, 8]
+               \                      /
+           _merge([3, 5], [1, 8])
+                     |
+               [1, 3, 5, 8]
+```
+
+### Pro Tip for Tracing Recursion
+When drawing this out on paper:
+1. Draw the call tree down to the base cases first.
+2. Fill in the return values from the bottom up.
+3. Treat each function call like a separate box with its own local variables for `left` and `right`.",,"**Recursion levels**
+
+| Call | `mid` | **Left sub‑list** | **Right sub‑list** |
+|------|-------|-------------------|--------------------|
+| `merge_sort([5, 3, 8, 1])` | 2 | `[5, 3]` | `[8, 1]` |
+| `merge_sort([5, 3])` | 1 | `[5]` | `[3]` |
+| `merge_sort([8, 1])` | 1 | `[8]` | `[1]` |
+| `merge_sort([5])` | – | – | – |
+| `merge_sort([3])` | – | – | – |
+| `merge_sort([8])` | – | – | – |
+| `merge_sort([1])` | – | – | – |
+
+**Merged results (bottom‑up)**
+
+1. `_merge([5], [3])` → `[3, 5]`  
+2. `_merge([8], [1])` → `[1, 8]`  
+3. `_merge([3, 5], [1, 8])` → `[1, 3, 5, 8]`
+
+**Final merged list:** `[1, 3, 5, 8]`",0,1
+14,Q5_concept_search_complexity,socratic,"To help you compare these two algorithms using the code above, consider these questions:
+
+1. In `binary_search`, look at how `mid` is calculated and how `low` or `high` are updated in each iteration. How does the remaining number of elements to check change after each step compared to how `linear_search_buggy` advances through `arr` using `range()`?
+
+2. What prerequisite about the input list `arr` is stated in the `binary_search` docstring for its halving logic to work correctly, and does linear search share this constraint?
+
+3. If you have a large, unsorted list and only need to search for a single element *once*, how might the cost of preparing the list for `binary_search` affect your choice between the two algorithms?",,"Binary search runs in \(O(\log n)\) time once the list is sorted, while a linear search scans each element and takes \(O(n)\) time. Use binary search when the data are already sorted or can be sorted once for many queries, and use linear search for small or unsorted lists where the overhead of sorting outweighs the speed‑up.",1,1
+2,Q6_concept_stack_lifo,zero_shot,"In computer science, **LIFO (Last-In, First-Out)** means that the item added most recently to a collection will be the very first one to be removed—much like a stack of physical plates where you put new plates on top and take plates off from the top.
+
+Here is how the `Stack` class enforces this behavior conceptually through its `push` and `pop` methods:
+
+---
+
+### 1. The Underlying Storage: `self._items`
+The class initializes an empty Python list (`self._items`). In this implementation, **the end of the list represents the ""top"" of the stack**.
+
+---
+
+### 2. Adding Items with `push(item)`
+```python
+def push(self, item):
+    self._items.append(item)
+```
+* **Concept:** Every time you call `push`, the new item is added to the **end** of `self._items` using `append()`.
+* **LIFO Effect:** By continuously appending to the end, the most recently pushed item always sits at the highest index (the ""top"" of the stack).
+
+---
+
+### 3. Removing Items with `pop()`
+```python
+def pop(self):
+    if not self._items:
+        raise IndexError(""pop from empty stack"")
+    return self._items.pop()
+```
+* **Concept:** Python's built-in `list.pop()` without any arguments removes and returns the **last element** from the list.
+* **LIFO Effect:** Because `push` places new items at the end, and `pop()` removes from the end, `pop()` will always retrieve the item that was added most recently.
+
+---
+
+### Step-by-Step Example
+
+Imagine we perform these operations on an empty stack:
+
+1. **`push(""A"")`**
+   * `self._items` becomes `[""A""]`
+2. **`push(""B"")`**
+   * `self._items` becomes `[""A"", ""B""]` (B is at the top)
+3. **`push(""C"")`**
+   * `self._items` becomes `[""A"", ""B"", ""C""]` (C is at the top, pushed *last*)
+4. **`pop()`**
+   * `self._items.pop()` removes the last element (`""C""`).
+   * **Result:** `""C""` is returned *first*, proving **Last-In, First-Out** ordering.
+
+---
+
+### Summary
+By restricting insertion and deletion to only one side of the list (the end), `push` and `pop` guarantee that you can only ever access or remove the most recently added element.",,"After doing `push(1)`, `push(2)`, `push(3)`, the stack’s internal list looks like `[1, 2, 3]`.  
+Calling `pop()` removes and returns the last element of that list, which is `3`.  
+
+**Why**: `push` always appends to the end of the list, so the most recent item is at the end. `pop()` removes from the end, so it always takes the item that was added last, giving LIFO behavior.",0,1
+75,Q6_concept_stack_lifo,zero_shot,"Conceptually, **LIFO (Last-In, First-Out)** means that the most recently added element is always the first one to be removed, similar to a stack of physical plates. 
+
+The `Stack` class enforces this behavior by using an underlying Python list (`self._items`) and operating exclusively on the **end** of that list. Here is how `push` and `pop` work together to maintain LIFO ordering:
+
+### 1. `push(item)`: Adding to the top
+```python
+def push(self, item):
+    self._items.append(item)
+```
+* **Conceptual Action**: Places a new item on the top of the stack.
+* **Mechanism**: `self._items.append(item)` adds the new item to the very **end** (highest index) of the `_items` list. 
+
+### 2. `pop()`: Removing from the top
+```python
+def pop(self):
+    if not self._items:
+        raise IndexError(""pop from empty stack"")
+    return self._items.pop()
+```
+* **Conceptual Action**: Removes and returns the top item from the stack.
+* **Mechanism**: Calling `self._items.pop()` without any index argument removes and returns the **last** item in the list (the one at the highest index).
+
+---
+
+### Summary of LIFO Interaction
+
+Because `push` always appends to the **end** of the list, and `pop` always removes from the **end** of the list:
+
+1. If you push `A`, then `B`, then `C`:
+   * `self._items` becomes `['A', 'B', 'C']`. The last item added was `'C'`.
+2. When you call `pop()`:
+   * Python's `pop()` targets the last element (`'C'`), returning it first.
+
+By restricting all additions and removals to the same end of the list (the back/top), the last element pushed in is guaranteed to be the first element popped out.",,"After doing `push(1)`, `push(2)`, `push(3)`, the stack’s internal list looks like `[1, 2, 3]`.  
+Calling `pop()` removes the item at the end of that list, which is `3`.  
+So `pop()` returns `3` because the most recently pushed element is always the first one taken out in a LIFO stack.",0,1
+34,Q6_concept_stack_lifo,zero_shot,"In computer science, **LIFO (Last-In, First-Out)** means that the item added most recently (Last-In) is the very first one to be removed (First-Out). Think of it like a stack of plates: the last plate you place on top of the stack is the first plate you take off.
+
+Here is how the `Stack` class enforces this behavior conceptually using its underlying list (`self._items`):
+
+---
+
+### 1. The `push` Method (Adding to the Top)
+```python
+def push(self, item):
+    self._items.append(item)
+```
+* **Concept:** When you call `push(item)`, the code uses Python's built-in `append()` method. 
+* **Effect:** `append()` adds the new item to the **end** of the `_items` list. In this implementation, the end of the list represents the **""top""** of the stack.
+
+---
+
+### 2. The `pop` Method (Removing from the Top)
+```python
+def pop(self):
+    if not self._items:
+        raise IndexError(""pop from empty stack"")
+    return self._items.pop()
+```
+* **Concept:** When you call `pop()`, the code calls Python's list `.pop()` method without any index argument.
+* **Effect:** By default, list `.pop()` removes and returns the **last** element in the list—the exact position where the most recent `push` placed an item.
+
+---
+
+### Putting It Together: Why it Guarantees LIFO
+
+Because `push` always adds to the **end** of the list and `pop` always removes from that exact same **end**, the `Stack` guarantees that:
+
+1. **Pushing** items `A`, `B`, then `C` results in `self._items = ['A', 'B', 'C']`.
+2. `C` is the **Last-In** item at the end of the list.
+3. Calling `pop()` immediately accesses the end of the list and returns `C`—making it the **First-Out**.",,"After doing `push(1)`, `push(2)`, `push(3)` the internal list is `['1', '2', '3']`.  
+Calling `pop()` removes the last element of that list, so it returns **3**.  
+This happens because `push` always adds to the end of the list (the “top” of the stack) and `pop` always takes from that same end, so the most recently added item is the first one removed.",0,1
+96,Q6_concept_stack_lifo,socratic,"1. In the `push` method, where in the `self._items` list does `self._items.append(item)` place each newly added element?
+
+2. When the `pop` method executes `self._items.pop()`, which element in `self._items` is removed and returned by default?
+
+3. If you call `push('A')`, `push('B')`, and then `push('C')`, which item was added *last*, and which item will `pop()` remove *first*?",,"After `push(1)`, `push(2)`, `push(3)` the stack’s internal list is `[1, 2, 3]`.  
+When `pop()` is called, `self._items.pop()` removes the **last** element of that list, which is `3`.  
+So `pop()` returns `3` because the stack follows LIFO (last‑in, first‑out): the most recently pushed item (`3`) is the first one removed.",1,1
+43,Q2_callstack_mergesort,socratic,"Tracing recursive calls can feel overwhelming at first, but taking it one step at a time will make the flow much clearer!
+
+1. On the very first call, `merge_sort([5, 3, 8, 1])`, what two sub-lists are created for `arr[:mid]` and `arr[mid:]`?
+2. Since Python must completely finish evaluating the left branch (`merge_sort(arr[:mid])`) before it ever touches the right branch, which exact sub-list gets called next?
+3. As that left branch goes deeper, what does `merge_sort` return when it encounters a sub-list with only 1 element (the base case)?",,"**Recursion tree**
+
+| Call | `arr` | `mid` | left sub‑list | right sub‑list |
+|------|-------|-------|---------------|----------------|
+| 1    | `[5,3,8,1]` | 2 | `[5,3]` | `[8,1]` |
+| 2    | `[5,3]` | 1 | `[5]` | `[3]` |
+| 3    | `[8,1]` | 1 | `[8]` | `[1]` |
+| 4    | `[5]` | – | – | – (base case) |
+| 5    | `[3]` | – | – | – (base case) |
+| 6    | `[8]` | – | – | – (base case) |
+| 7    | `[1]` | – | – | – (base case) |
+
+**Merges**
+
+1. Merge `[5]` and `[3]` → `[3,5]`
+2. Merge `[8]` and `[1]` → `[1,8]`
+3. Merge `[3,5]` and `[1,8]` → `[1,3,5,8]`
+
+**Final result**
+
+```python
+[1, 3, 5, 8]
+```
+",1,1
+85,Q1_callstack_factorial,zero_shot,"It is very common to find the ""unwinding"" phase of recursion confusing! 
+
+The key insight is that **each function call gets paused** at `return n * factorial(n - 1)` while it waits for `factorial(n - 1)` to complete. The multiplication `n * ...` cannot happen yet because Python doesn't know the second number until the recursive call returns a value.
+
+Here is a step-by-step trace of how the call stack builds up (winding) and then how the multiplications happen on the way back (unwinding).
+
+---
+
+### Phase 1: Going Down (Building the Stack)
+
+Each call opens a new frame on the call stack with its own local variable `n` and pauses at the multiplication step:
+
+1. **`factorial(5)`** calls `5 * factorial(4)` → *(Paused, waiting for `factorial(4)`)*
+2. **`factorial(4)`** calls `4 * factorial(3)` → *(Paused, waiting for `factorial(3)`)*
+3. **`factorial(3)`** calls `3 * factorial(2)` → *(Paused, waiting for `factorial(2)`)*
+4. **`factorial(2)`** calls `2 * factorial(1)` → *(Paused, waiting for `factorial(1)`)*
+5. **`factorial(1)`** hits the base case (`n <= 1`), so it returns **`1`** immediately without making any further calls.
+
+---
+
+### Phase 2: Coming Back Up (Unwinding and Multiplying)
+
+Now that we hit the base case, the stack begins to pop frames off one by one, substituting the returned values back into the paused equations:
+
+#### Step 1: `factorial(1)` finishes
+* **Returns:** `1` back to `factorial(2)`.
+
+#### Step 2: `factorial(2)` resumes
+* **Equation:** `return 2 * factorial(1)`
+* **Substitution:** `return 2 * 1`
+* **Result:** **`2`** (returned back up to `factorial(3)`)
+
+#### Step 3: `factorial(3)` resumes
+* **Equation:** `return 3 * factorial(2)`
+* **Substitution:** `return 3 * 2`
+* **Result:** **`6`** (returned back up to `factorial(4)`)
+
+#### Step 4: `factorial(4)` resumes
+* **Equation:** `return 4 * factorial(3)`
+* **Substitution:** `return 4 * 6`
+* **Result:** **`24`** (returned back up to `factorial(5)`)
+
+#### Step 5: `factorial(5)` resumes
+* **Equation:** `return 5 * factorial(4)`
+* **Substitution:** `return 5 * 24`
+* **Result:** **`120`** (final answer returned to the caller)
+
+---
+
+### Visualizing the Full Path
+
+You can view the whole process as a substitution tree:
+
+```text
+factorial(5)
+= 5 * factorial(4)
+= 5 * (4 * factorial(3))
+= 5 * (4 * (3 * factorial(2)))
+= 5 * (4 * (3 * (2 * factorial(1))))
+= 5 * (4 * (3 * (2 * 1)))           <-- Base case reached here!
+= 5 * (4 * (3 * 2))
+= 5 * (4 * 6)
+= 5 * 24
+= 120
+```
+
+Notice how the multiplications are evaluated from the **innermost parentheses outward** as each function call returns its value to the frame above it.",,"On the way back up the stack the values come out like this:
+
+- `factorial(1)` returns **1** (base case).  
+- `factorial(2)` receives that 1, so it returns **2 × 1 = 2**.  
+- `factorial(3)` receives 2, so it returns **3 × 2 = 6**.  
+- `factorial(4)` receives 6, so it returns **4 × 6 = 24**.  
+- `factorial(5)` receives 24, so it returns **5 × 24 = 120**.
+
+Thus the final result of `factorial(5)` is **120**.",0,1

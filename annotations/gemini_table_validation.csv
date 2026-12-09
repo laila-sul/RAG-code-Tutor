@@ -1,0 +1,3 @@
+score,n_pairs,kappa_human_human,agreement_human_human,n_consensus,kappa_auto_vs_human,agreement_auto_vs_human
+scaffolding,30,0.791,0.9,27,0.922,0.963
+accuracy,30,0.0,0.933,28,1.0,1.0
